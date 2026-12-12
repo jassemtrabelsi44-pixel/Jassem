@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Jassem menuisier aluminium – Calculateur de portes</title>
+<meta name="claude:search" content="Calculateur pour l’atelier Jassem menuisier aluminium, qui fabrique des portes en aluminium pour dressings. Il calcule le coût d’une porte (barres d’aluminium, cornières en fer, verre, autres frais), le prix de vente et le bénéfice selon la marge et la quantité, avec la liste des barres à acheter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1B2630">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jassem">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EEF1F3; --surface:#FFFFFF; --ink:#1B2630; --muted:#5E6C77;
+  --line:#CBD3D9; --accent:#1F6F8B; --accent-ink:#FFFFFF; --soft:#E1E8EC;
+  --head:#1B2630; --head-ink:#F2F5F7;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12181D; --surface:#1B242B; --ink:#E8EDF0; --muted:#97A5AF;
+    --line:#2E3A43; --accent:#5BB3D0; --accent-ink:#0E1A22; --soft:#232E36;
+    --head:#0B1014; --head-ink:#E8EDF0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12181D; --surface:#1B242B; --ink:#E8EDF0; --muted:#97A5AF;
+  --line:#2E3A43; --accent:#5BB3D0; --accent-ink:#0E1A22; --soft:#232E36;
+  --head:#0B1014; --head-ink:#E8EDF0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",Arial,Helvetica,sans-serif;line-height:1.5}
+.brand{background:var(--head);color:var(--head-ink);padding:16px}
+.brand-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brand svg{width:46px;height:46px;flex:none}
+.brand .n{font-size:1.5rem;font-weight:700;line-height:1.1;letter-spacing:.02em}
+.brand .t{font-size:.9rem;opacity:.8}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.25rem;margin:0 0 4px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.05rem;margin:0 0 12px;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+label{font-size:.95rem}
+input{width:100%;font:inherit;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hero{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hero .big{font-size:2.4rem;font-weight:700;line-height:1.2}
+.hero .small{opacity:.9;font-size:.95rem}
+.res{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border-bottom:0}
+.res b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{background:var(--soft);border-radius:6px;padding:8px 10px;margin-top:6px;border:0}
+.dr{display:grid;grid-template-columns:26px 1fr 1fr 40px;gap:8px;align-items:center;margin-bottom:8px}
+.dr.hd{color:var(--muted);font-size:.85rem;margin-bottom:4px}
+.dr .x,.add{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.dr .x{height:42px}
+.add{width:100%;padding:10px;margin:4px 0 6px;font-weight:500;color:var(--accent);border-color:var(--accent)}
+textarea{width:100%;font:inherit;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:110px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;color:var(--muted)}
+tfoot td{font-weight:700;border-bottom:0}
+.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dh .l{font-weight:700}
+@media print{
+  .noprint,.brand-screen{display:none!important}
+  body{background:#fff;color:#000}
+  section{border:0;padding:0}
+  :root{--ink:#000;--line:#999;--muted:#333}
+}
+#warn{color:#B3261E;font-size:.95rem;margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #warn{color:#F2938C}}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-in">
+    <svg viewBox="0 0 48 48" role="img" aria-label="Logo Jassem">
+      <rect x="6" y="3" width="36" height="42" rx="3" fill="none" stroke="#C9D3D9" stroke-width="3"/>
+      <rect x="12" y="9" width="24" height="30" fill="#5BB3D0" opacity=".35"/>
+      <path d="M12 39 L36 9" stroke="#E8EDF0" stroke-width="1.5" opacity=".7"/>
+      <rect x="31" y="22" width="3" height="8" rx="1.5" fill="#C9D3D9"/>
+    </svg>
+    <div>
+      <div class="n">Jassem</div>
+      <div class="t">menuisier aluminium</div>
+    </div>
+  </div>
+</header>
+<main>
+  <h1 class="noprint">Calculateur de portes</h1>
+  <p class="sub noprint">Modifiez les valeurs, les résultats se mettent à jour tout de suite.</p>
+
+  <section class="noprint">
+    <h2>Portes du client</h2>
+    <div class="dr hd"><span></span><span>Hauteur (mm)</span><span>Largeur (mm)</span><span></span></div>
+    <div id="doors"></div>
+    <button type="button" class="add" id="addDoor">+ Ajouter une porte</button>
+    <div class="row" style="margin-top:12px"><label for="nV">Pièces verticales par porte (hauteur)</label><input id="nV" type="number" inputmode="numeric" min="0" step="1" value="2"></div>
+    <div class="row"><label for="nH">Pièces horizontales par porte (largeur)</label><input id="nH" type="number" inputmode="numeric" min="0" step="1" value="2"></div>
+    <div class="row"><label for="barL">Longueur d’une barre d’aluminium (mm)</label><input id="barL" type="number" inputmode="decimal" min="0" step="any" value="3000"></div>
+    <div class="row"><label for="kerf">Perte de coupe par pièce (mm)</label><input id="kerf" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+    <div id="warn"></div>
+  </section>
+
+  <section class="noprint">
+    <h2>Prix et consommation</h2>
+    <div class="row"><label for="barP">Prix d’une barre d’aluminium (dinars)</label><input id="barP" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="cornP">Prix d’une cornière en fer (dinars)</label><input id="cornP" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
+    <div class="row"><label for="cornN">Nombre de cornières par porte</label><input id="cornN" type="number" inputmode="decimal" min="0" step="any" value="4"></div>
+    <div class="row"><label for="glassP">Prix du verre au m² (dinars)</label><input id="glassP" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="other">Autres frais par porte (roulettes, main-d’œuvre)</label><input id="other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+  </section>
+
+  <section class="noprint">
+    <h2>Vente</h2>
+    <div class="row"><label for="margin">Marge sur le coût (%)</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+  </section>
+
+  <section class="hero noprint">
+    <div class="small">Total du devis</div>
+    <div class="big" id="sell">0</div>
+    <div class="small">dinars</div>
+  </section>
+
+  <section class="noprint">
+    <h2>Coût et bénéfice par porte</h2>
+    <div class="tw"><table><thead><tr><th>Porte (mm)</th><th>Coût</th><th>Prix</th></tr></thead><tbody id="rowsC"></tbody>
+    <tfoot><tr><td>Total</td><td id="tCost">0</td><td id="tSell">0</td></tr></tfoot></table></div>
+    <div class="res tot"><span>Bénéfice total</span><b id="tProfit">0</b></div>
+  </section>
+
+  <section class="noprint">
+    <h2>À acheter</h2>
+    <div class="res"><span>Barres d’aluminium</span><b id="tBars">0</b></div>
+    <div class="res"><span>Chutes restantes (mm)</span><b id="tLeft">0</b></div>
+    <div class="res"><span>Cornières en fer</span><b id="tCorn">0</b></div>
+    <div class="res"><span>Verre (m²)</span><b id="tGlass">0</b></div>
+  </section>
+
+  <section>
+    <h2 class="noprint">Devis</h2>
+    <div class="row noprint"><label for="client">Nom du client</label><input id="client" type="text" style="text-align:left"></div>
+    <button type="button" class="add noprint" onclick="window.print()">Imprimer ou enregistrer le devis en PDF</button>
+    <div class="dh" style="margin-top:14px">
+      <div><div class="l">Jassem menuisier aluminium</div><div>Devis du <span id="dDate"></span></div></div>
+      <div>Client : <b id="dClient">—</b></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Porte</th><th>Dimensions (mm)</th><th>Prix (dinars)</th></tr></thead><tbody id="rowsD"></tbody>
+    <tfoot><tr><td colspan="2">Total</td><td id="dTotal">0</td></tr></tfoot></table></div>
+  </section>
+</main>
+<script>
+(function(){
+  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","glassP","other","margin","client"];
+  function v(id){var n=parseFloat(document.getElementById(id).value);return isFinite(n)&&n>0?n:0}
+  function f(n){return (Math.round(n*100)/100).toLocaleString("fr-FR",{maximumFractionDigits:2})}
+  function set(id,n){document.getElementById(id).textContent=f(n)}
+  var box=document.getElementById("doors");
+  function addRow(h,w){
+    var r=document.createElement("div");r.className="dr";
+    r.innerHTML='<span class="n"></span><input type="number" inputmode="decimal" min="0" step="any" aria-label="Hauteur en mm"><input type="number" inputmode="decimal" min="0" step="any" aria-label="Largeur en mm"><button type="button" class="x" aria-label="Supprimer la porte">✕</button>';
+    var i=r.getElementsByTagName("input");i[0].value=h||"";i[1].value=w||"";
+    box.appendChild(r);
+  }
+  function renum(){var n=box.querySelectorAll(".n");for(var i=0;i<n.length;i++)n[i].textContent=i+1}
+  function parse(){
+    var out=[],rows=box.children;
+    for(var i=0;i<rows.length;i++){
+      var x=rows[i].getElementsByTagName("input"),h=parseFloat(x[0].value),w=parseFloat(x[1].value);
+      if(h>0&&w>0)out.push({h:h,w:w});
+    }
+    return out;
+  }
+  box.addEventListener("input",calc);
+  box.addEventListener("click",function(e){if(e.target.className==="x"){box.removeChild(e.target.parentNode);renum();calc()}});
+  document.getElementById("addDoor").addEventListener("click",function(){addRow();renum();var l=box.lastChild.getElementsByTagName("input")[0];l.focus()});
+  addRow(2360,450);addRow(2680,390);addRow(1180,430);renum();
+  function calc(){
+    var doors=parse(), L=v("barL"), k=v("kerf"), nV=Math.round(v("nV")), nH=Math.round(v("nH")), pieces=[], bins=[], tooLong=false;
+    doors.forEach(function(d,i){
+      d.len=nV*(d.h+k)+nH*(d.w+k);
+      for(var a=0;a<nV;a++)pieces.push({l:d.h});
+      for(var b=0;b<nH;b++)pieces.push({l:d.w});
+    });
+    pieces.sort(function(a,b){return b.l-a.l});
+    pieces.forEach(function(p){
+      if(p.l<=0)return;
+      if(p.l>L){tooLong=true;return}
+      var need=Math.min(p.l+k,L), placed=false;
+      for(var b=0;b<bins.length;b++){if(bins[b]>=need){bins[b]-=need;placed=true;break}}
+      if(!placed)bins.push(L-need);
+    });
+    var bars=bins.length, leftover=bins.reduce(function(a,b){return a+b},0);
+    document.getElementById("warn").textContent=tooLong?"Une pièce est plus longue que la barre, vérifiez les dimensions.":"";
+    var sumLen=doors.reduce(function(a,d){return a+d.len},0), alu=bars*v("barP");
+    var tCost=0,tSell=0,tGlass=0,rc="",rd="";
+    doors.forEach(function(d,i){
+      var glass=d.w*d.h/1000000, cost=(sumLen?alu*d.len/sumLen:0)+v("cornP")*v("cornN")+glass*v("glassP")+v("other");
+      var sell=Math.round(cost*(1+v("margin")/100)*100)/100;
+      tCost+=cost;tSell+=sell;tGlass+=glass;
+      var dim=f(d.h)+" × "+f(d.w);
+      rc+="<tr><td>"+dim+"</td><td>"+f(cost)+"</td><td>"+f(sell)+"</td></tr>";
+      rd+="<tr><td>"+(i+1)+"</td><td>"+dim+"</td><td>"+f(sell)+"</td></tr>";
+    });
+    document.getElementById("rowsC").innerHTML=rc;
+    document.getElementById("rowsD").innerHTML=rd;
+    set("sell",tSell);set("dTotal",tSell);set("tCost",tCost);set("tSell",tSell);set("tProfit",tSell-tCost);
+    set("tBars",bars);set("tLeft",leftover);set("tCorn",v("cornN")*doors.length);set("tGlass",tGlass);
+    document.getElementById("dClient").textContent=document.getElementById("client").value.trim()||"—";
+  }
+  document.getElementById("dDate").textContent=new Date().toLocaleDateString("fr-FR");
+  ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+  calc();
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
