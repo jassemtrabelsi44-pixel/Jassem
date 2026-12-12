@@ -84,6 +84,38 @@ tfoot td{font-weight:700;border-bottom:0}
 }
 #warn{color:#B3261E;font-size:.95rem;margin-top:8px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #warn{color:#F2938C}}
+.dc{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--bg)}
+.dt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dc .x{font:inherit;width:40px;height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.g3{display:grid;grid-template-columns:1fr 1fr 70px;gap:8px;margin-bottom:8px}
+.g2{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.dc label{display:block;font-size:.8rem;color:var(--muted)}
+.dc input,.dc select,select{margin-top:2px;width:100%;font:inherit;font-size:1rem;padding:9px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-align:center}
+select{margin:0}
+.fl{display:block;margin-bottom:10px;font-size:.9rem}
+.fl input{margin-top:3px;text-align:left}
+.plans{display:flex;flex-wrap:wrap;gap:14px}
+.pl{margin:0;flex:1 1 260px;max-width:300px;break-inside:avoid}
+.pl figcaption{font-size:.85rem;margin-bottom:4px}
+.pl svg{width:100%;height:auto}
+.dnote{font-size:.85rem;margin:2px 0}
+.pw{position:relative;max-width:320px;margin:8px auto 0}
+.pw svg{width:100%;height:auto;display:block}
+.dc .pw .hi{position:absolute;width:66px;margin:0;padding:4px 2px;font-size:.9rem;background:var(--surface)}
+.hi.l{transform:translate(-100%,-50%)}.hi.r{transform:translate(0,-50%)}
+.st{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.dc .st button,.dc .rp{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.dc .st button{width:40px;height:38px;font-size:1.2rem}
+.dc .rp{width:100%;padding:8px;margin-top:6px;color:var(--accent);border-color:var(--accent)}
+.noscreen{display:none}
+@media print{.noscreen{display:block}}
+.owner-only{display:none!important}
+body.owner .owner-only{display:block!important}
+.lnk{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px}
+.own{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.own input{width:140px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
+.own button,.ob{font:inherit;padding:10px 14px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:6px;cursor:pointer}
+#pricesOut{width:100%;min-height:200px;font:12px/1.4 monospace;direction:ltr;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
 </style>
 </head>
 <body>
@@ -106,28 +138,41 @@ tfoot td{font-weight:700;border-bottom:0}
   <p class="sub noprint">Modifiez les valeurs, les résultats se mettent à jour tout de suite.</p>
 
   <section class="noprint">
+    <h2>Client</h2>
+    <label class="fl">Nom du client<input id="cName" type="text"></label>
+    <label class="fl">Téléphone du client<input id="cTel" type="tel" inputmode="tel"></label>
+    <label class="fl">Adresse / lieu d’habitation<input id="cAddr" type="text"></label>
+  </section>
+
+  <section class="noprint">
     <h2>Portes du client</h2>
-    <div class="dr hd"><span></span><span>Hauteur (mm)</span><span>Largeur (mm)</span><span></span></div>
     <div id="doors"></div>
     <button type="button" class="add" id="addDoor">+ Ajouter une porte</button>
+    <div class="row"><label for="side">Côté des charnières</label><select id="side"><option value="g">Gauche</option><option value="d">Droite</option></select></div>
+    <p class="hint">Charnières : positions automatiques au départ (2 jusqu’à 900 mm, 3 jusqu’à 1 600, 4 jusqu’à 2 100, 5 au-delà). Sur le plan de chaque porte, tapez une cote ou faites glisser une charnière.</p>
+    <div id="warn"></div>
+  </section>
+
+  <section class="noprint owner-only">
+    <h2>Réglages techniques</h2>
     <div class="row" style="margin-top:12px"><label for="nV">Pièces verticales par porte (hauteur)</label><input id="nV" type="number" inputmode="numeric" min="0" step="1" value="2"></div>
     <div class="row"><label for="nH">Pièces horizontales par porte (largeur)</label><input id="nH" type="number" inputmode="numeric" min="0" step="1" value="2"></div>
     <div class="row"><label for="barL">Longueur d’une barre d’aluminium (mm)</label><input id="barL" type="number" inputmode="decimal" min="0" step="any" value="3000"></div>
     <div class="row"><label for="kerf">Perte de coupe par pièce (mm)</label><input id="kerf" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
-    <div id="warn"></div>
+    <div class="row"><label for="edge">Distance des charnières aux extrémités (mm)</label><input id="edge" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
   </section>
 
-  <section class="noprint">
+  <section class="noprint owner-only">
     <h2>Prix et consommation</h2>
-    <div class="row"><label for="barP">Prix d’une barre d’aluminium (dinars)</label><input id="barP" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
-    <div class="row"><label for="cornP">Prix d’une cornière en fer (dinars)</label><input id="cornP" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
-    <div class="row"><label for="cornN">Nombre de cornières par porte</label><input id="cornN" type="number" inputmode="decimal" min="0" step="any" value="4"></div>
-    <div class="row"><label for="glassP">Prix du verre au m² (dinars)</label><input id="glassP" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
-    <div class="row"><label for="other">Autres frais par porte (roulettes, main-d’œuvre)</label><input id="other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
-  </section>
-
-  <section class="noprint">
-    <h2>Vente</h2>
+    <div class="row"><label for="barP">Barre d’aluminium (dinars)</label><input id="barP" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="cornP">Cornière en fer (dinars)</label><input id="cornP" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
+    <div class="row"><label for="cornN">Cornières par porte</label><input id="cornN" type="number" inputmode="decimal" min="0" step="any" value="4"></div>
+    <div class="row"><label for="gp0">Verre clair, au m² (dinars)</label><input id="gp0" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="gp1">Verre fumé, au m² (dinars)</label><input id="gp1" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="gp2">Verre gris miroir, au m² (dinars)</label><input id="gp2" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="gp3">Verre bronze, au m² (dinars)</label><input id="gp3" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+    <div class="row"><label for="hingeP">Prix d’une charnière (dinars)</label><input id="hingeP" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+    <div class="row"><label for="other">Autres frais par porte (main-d’œuvre…)</label><input id="other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
     <div class="row"><label for="margin">Marge sur le coût (%)</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
   </section>
 
@@ -137,94 +182,224 @@ tfoot td{font-weight:700;border-bottom:0}
     <div class="small">dinars</div>
   </section>
 
-  <section class="noprint">
-    <h2>Coût et bénéfice par porte</h2>
-    <div class="tw"><table><thead><tr><th>Porte (mm)</th><th>Coût</th><th>Prix</th></tr></thead><tbody id="rowsC"></tbody>
-    <tfoot><tr><td>Total</td><td id="tCost">0</td><td id="tSell">0</td></tr></tfoot></table></div>
+  <section class="noprint owner-only">
+    <h2>Coût et bénéfice</h2>
+    <div class="tw"><table><thead><tr><th>Porte (mm)</th><th>Qté</th><th>Coût</th><th>Prix</th></tr></thead><tbody id="rowsC"></tbody>
+    <tfoot><tr><td>Total</td><td id="tQty">0</td><td id="tCost">0</td><td id="tSell">0</td></tr></tfoot></table></div>
     <div class="res tot"><span>Bénéfice total</span><b id="tProfit">0</b></div>
   </section>
 
-  <section class="noprint">
+  <section class="noprint owner-only">
     <h2>À acheter</h2>
     <div class="res"><span>Barres d’aluminium</span><b id="tBars">0</b></div>
     <div class="res"><span>Chutes restantes (mm)</span><b id="tLeft">0</b></div>
     <div class="res"><span>Cornières en fer</span><b id="tCorn">0</b></div>
+    <div class="res"><span>Charnières</span><b id="tHinge">0</b></div>
     <div class="res"><span>Verre (m²)</span><b id="tGlass">0</b></div>
+  </section>
+
+  <section class="noscreen">
+    <h2>Plans des portes</h2>
+    <p class="dnote">Schéma non à l’échelle. Cotes des charnières mesurées depuis le haut, en mm.</p>
+    <div class="plans" id="plans"></div>
   </section>
 
   <section>
     <h2 class="noprint">Devis</h2>
-    <div class="row noprint"><label for="client">Nom du client</label><input id="client" type="text" style="text-align:left"></div>
     <button type="button" class="add noprint" onclick="window.print()">Imprimer ou enregistrer le devis en PDF</button>
     <div class="dh" style="margin-top:14px">
       <div><div class="l">Jassem menuisier aluminium</div><div>Devis du <span id="dDate"></span></div></div>
-      <div>Client : <b id="dClient">—</b></div>
+      <div><div>Client : <b id="dClient">—</b></div><div>Tél. : <b id="dTel">—</b></div><div>Adresse : <b id="dAddr">—</b></div></div>
     </div>
-    <div class="tw"><table><thead><tr><th>Porte</th><th>Dimensions (mm)</th><th>Prix (dinars)</th></tr></thead><tbody id="rowsD"></tbody>
-    <tfoot><tr><td colspan="2">Total</td><td id="dTotal">0</td></tr></tfoot></table></div>
+    <div class="tw"><table><thead><tr><th>N°</th><th>Dimensions (mm)</th><th>Verre</th><th>Qté</th><th>Prix unit.</th><th>Total</th></tr></thead><tbody id="rowsD"></tbody>
+    <tfoot><tr><td colspan="5">Total (dinars)</td><td id="dTotal">0</td></tr></tfoot></table></div>
+    <p class="dnote">Prix estimatif, sous réserve de confirmation par Jassem menuisier aluminium.</p>
   </section>
+
+  <section class="noprint owner-only">
+    <h2>Enregistrer les prix pour tous les clients</h2>
+    <p class="dnote">Les prix modifiés ci-dessus ne changent que cet écran. Copiez ce texte, puis collez-le dans le fichier prices.js sur GitHub.</p>
+    <textarea id="pricesOut" readonly></textarea>
+    <div class="own"><button type="button" id="copyPrices">Copier</button><button type="button" id="ownerOff">Fermer l’espace propriétaire</button></div>
+    <p class="dnote" id="copyMsg"></p>
+  </section>
+
+  <footer class="noprint" style="text-align:center;margin-top:20px">
+    <button type="button" class="lnk" id="ownerBtn">Espace propriétaire</button>
+    <div id="ownerBox" hidden><div class="own"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Code"><button type="button" id="pinGo">Ouvrir</button></div><p class="dnote" id="pinMsg"></p></div>
+  </footer>
 </main>
+<script src="prices.js"></script>
 <script>
 (function(){
-  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","glassP","other","margin","client"];
-  function v(id){var n=parseFloat(document.getElementById(id).value);return isFinite(n)&&n>0?n:0}
+  var $=function(i){return document.getElementById(i)};
+  var GL=["Clair","Fumé","Gris miroir","Bronze"], GC=["#cfe9f3","#6b7378","#aeb7bd","#a98a6a"];
+  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","gp0","gp1","gp2","gp3","hingeP","other","margin","cName","cTel","cAddr"];
+  var P=window.PRICES||{},owner=false,fails=0,lockUntil=0;
+  function sha256(ascii){
+    function rr(v,a){return (v>>>a)|(v<<(32-a))}
+    var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],bl=ascii.length*8,hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,comp={};
+    for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+    ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";
+    for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}
+    words[words.length]=(bl/mw)|0;words[words.length]=bl;
+    for(j=0;j<words.length;){
+      var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+      for(i=0;i<64;i++){
+        var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+        var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^(~e&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+        var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;
+      }
+      for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;
+    }
+    for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=(b<16?"0":"")+b.toString(16)}
+    return res;
+  }
+  function pinHash(p,salt){var h=sha256(salt+":"+p);for(var i=1;i<5000;i++)h=sha256(h);return h}
+  function applyPrices(){
+    var m={barP:P.barP,cornP:P.cornP,cornN:P.cornN,hingeP:P.hingeP,other:P.other,margin:P.margin,nV:P.nV,nH:P.nH,barL:P.barL,kerf:P.kerf,edge:P.edge};
+    for(var id in m){if(m[id]!=null)document.getElementById(id).value=m[id]}
+    (P.gp||[]).forEach(function(x,i){document.getElementById("gp"+i).value=x});
+  }
+  var VW=320,VH=350,PH=280,Y0=24;
+  function v(id){var n=parseFloat($(id).value);return isFinite(n)&&n>0?n:0}
   function f(n){return (Math.round(n*100)/100).toLocaleString("fr-FR",{maximumFractionDigits:2})}
-  function set(id,n){document.getElementById(id).textContent=f(n)}
-  var box=document.getElementById("doors");
-  function addRow(h,w){
-    var r=document.createElement("div");r.className="dr";
-    r.innerHTML='<span class="n"></span><input type="number" inputmode="decimal" min="0" step="any" aria-label="Hauteur en mm"><input type="number" inputmode="decimal" min="0" step="any" aria-label="Largeur en mm"><button type="button" class="x" aria-label="Supprimer la porte">✕</button>';
-    var i=r.getElementsByTagName("input");i[0].value=h||"";i[1].value=w||"";
-    box.appendChild(r);
+  function set(id,n){$(id).textContent=f(n)}
+  function auto(h){return h<=900?2:h<=1600?3:h<=2100?4:5}
+  function num(r,k){return parseFloat(r.querySelector('[data-k="'+k+'"]').value)||0}
+  var box=$("doors"),drag=null;
+  function autoPos(h,n){var e=Math.min(v("edge"),h/2),a=[];for(var i=0;i<n;i++)a.push(n===1?Math.round(h/2):Math.round(e+i*(h-2*e)/(n-1)));return a}
+  function sync(r){var h=num(r,"h");if(h<=0){r._hp=[];return}if(r._auto!==false)r._hp=autoPos(h,r._cnt||auto(h));else r._hp=r._hp.map(function(x){return Math.min(x,h)})}
+  function build(d,live){
+    var left=$("side").value==="g",s=PH/d.h,pw=Math.max(80,Math.min(150,d.w*s)),x0=(VW-pw)/2,xr=x0+pw,cx=x0+pw/2,cy=Y0+PH/2,o="",inp="";
+    o+='<rect x="'+x0+'" y="'+Y0+'" width="'+pw+'" height="'+PH+'" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+    o+='<rect x="'+(x0+7)+'" y="'+(Y0+7)+'" width="'+(pw-14)+'" height="'+(PH-14)+'" fill="'+GC[d.g]+'" fill-opacity=".6" stroke="var(--line)"/>';
+    o+='<text x="'+cx+'" y="'+cy+'" font-size="13" fill="var(--ink)" text-anchor="middle" transform="rotate(-90 '+cx+' '+cy+')">'+GL[d.g]+'</text>';
+    d.hp.forEach(function(p,i){
+      var y=Y0+p*s,hx=left?x0-6:xr-6;
+      o+='<g data-hg="'+i+'" transform="translate(0 '+y+')">'+(live?'<rect data-i="'+i+'" x="'+(hx-14)+'" y="-22" width="40" height="44" fill="transparent" style="touch-action:none;cursor:ns-resize"/>':'')+'<rect x="'+hx+'" y="-12" width="12" height="24" rx="2" fill="var(--accent)" stroke="var(--ink)" pointer-events="none"/></g>';
+      if(live)inp+='<input class="hi '+(left?"l":"r")+'" data-i="'+i+'" type="number" inputmode="numeric" min="0" max="'+Math.round(d.h)+'" step="1" value="'+Math.round(p)+'" style="left:'+((left?x0-18:xr+18)/VW*100)+'%;top:'+(y/VH*100)+'%">';
+      else o+='<text x="'+(left?x0-14:xr+14)+'" y="'+(y+4)+'" font-size="12" fill="var(--ink)" text-anchor="'+(left?"end":"start")+'">'+Math.round(p)+'</text>';
+    });
+    var ox=left?xr+18:x0-18;
+    o+='<line x1="'+ox+'" y1="'+Y0+'" x2="'+ox+'" y2="'+(Y0+PH)+'" stroke="var(--ink)"/>';
+    o+='<text transform="translate('+(ox+(left?14:-6))+' '+cy+') rotate(-90)" font-size="12" fill="var(--ink)" text-anchor="middle">'+f(d.h)+' mm</text>';
+    var by=Y0+PH+20;
+    o+='<line x1="'+x0+'" y1="'+by+'" x2="'+xr+'" y2="'+by+'" stroke="var(--ink)"/><text x="'+cx+'" y="'+(by+16)+'" font-size="12" fill="var(--ink)" text-anchor="middle">'+f(d.w)+' mm</text>';
+    return {svg:'<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="Plan de la porte">'+o+'</svg>',inp:inp};
+  }
+  function draw(r){
+    var h=num(r,"h"),w=num(r,"w"),p=r.querySelector(".pw");
+    if(h<=0||w<=0){p.innerHTML='<p class="hint">Entrez la hauteur et la largeur pour voir le plan.</p>';r.querySelector(".cn").textContent=0;return}
+    var b=build({h:h,w:w,g:+r.querySelector('[data-k="g"]').value,hp:r._hp},true);p.innerHTML=b.svg+b.inp;r.querySelector(".cn").textContent=r._hp.length;
+  }
+  function refresh(r){sync(r);draw(r)}
+  function refreshAll(){for(var i=0;i<box.children.length;i++)refresh(box.children[i]);calc()}
+  function moveH(r,i){
+    var h=num(r,"h"),y=Y0+r._hp[i]*PH/h,g=r.querySelector('[data-hg="'+i+'"]'),n=r.querySelector('.hi[data-i="'+i+'"]');
+    if(g)g.setAttribute("transform","translate(0 "+y+")");if(n)n.style.top=(y/VH*100)+"%";
+  }
+  function addRow(h,w,q,g){
+    var r=document.createElement("div");r.className="dc";r._auto=true;r._hp=[];
+    var o=GL.map(function(x,i){return '<option value="'+i+'"'+(i===g?" selected":"")+'>'+x+'</option>'}).join("");
+    r.innerHTML='<div class="dt"><b>Porte <span class="n"></span></b><button type="button" class="x" aria-label="Supprimer la porte">✕</button></div>'+
+      '<div class="g3"><label>Hauteur (mm)<input data-k="h" type="number" inputmode="decimal" min="0" step="any"></label><label>Largeur (mm)<input data-k="w" type="number" inputmode="decimal" min="0" step="any"></label><label>Quantité<input data-k="q" type="number" inputmode="numeric" min="1" step="1"></label></div>'+
+      '<div class="g2"><label>Verre<select data-k="g">'+o+'</select></label><label>Charnières<div class="st"><button type="button" class="pm" data-a="-">−</button><b class="cn">0</b><button type="button" class="pm" data-a="+">+</button></div></label></div>'+
+      '<div class="pw"></div><p class="hint" style="text-align:center">Tapez une cote (mm depuis le haut) ou faites glisser une charnière.</p><button type="button" class="rp">Répartir également</button>';
+    r.querySelector('[data-k="h"]').value=h||"";r.querySelector('[data-k="w"]').value=w||"";r.querySelector('[data-k="q"]').value=q||1;
+    box.appendChild(r);refresh(r);
   }
   function renum(){var n=box.querySelectorAll(".n");for(var i=0;i<n.length;i++)n[i].textContent=i+1}
   function parse(){
-    var out=[],rows=box.children;
-    for(var i=0;i<rows.length;i++){
-      var x=rows[i].getElementsByTagName("input"),h=parseFloat(x[0].value),w=parseFloat(x[1].value);
-      if(h>0&&w>0)out.push({h:h,w:w});
+    var o=[],rs=box.children;
+    for(var i=0;i<rs.length;i++){
+      var r=rs[i],h=num(r,"h"),w=num(r,"w"),q=Math.max(1,Math.round(num(r,"q")||1));
+      if(h>0&&w>0&&r._hp.length)o.push({n:i+1,h:h,w:w,q:q,g:+r.querySelector('[data-k="g"]').value,hp:r._hp.slice(),hc:r._hp.length});
     }
-    return out;
+    return o;
   }
-  box.addEventListener("input",calc);
-  box.addEventListener("click",function(e){if(e.target.className==="x"){box.removeChild(e.target.parentNode);renum();calc()}});
-  document.getElementById("addDoor").addEventListener("click",function(){addRow();renum();var l=box.lastChild.getElementsByTagName("input")[0];l.focus()});
-  addRow(2360,450);addRow(2680,390);addRow(1180,430);renum();
   function calc(){
-    var doors=parse(), L=v("barL"), k=v("kerf"), nV=Math.round(v("nV")), nH=Math.round(v("nH")), pieces=[], bins=[], tooLong=false;
-    doors.forEach(function(d,i){
-      d.len=nV*(d.h+k)+nH*(d.w+k);
-      for(var a=0;a<nV;a++)pieces.push({l:d.h});
-      for(var b=0;b<nH;b++)pieces.push({l:d.w});
+    var ds=parse(),L=v("barL"),k=v("kerf"),nV=Math.round(v("nV")),nH=Math.round(v("nH")),pcs=[],bins=[],tooLong=false;
+    ds.forEach(function(d){d.len=nV*(d.h+k)+nH*(d.w+k);for(var a=0;a<d.q;a++){for(var i=0;i<nV;i++)pcs.push(d.h);for(var j=0;j<nH;j++)pcs.push(d.w)}});
+    pcs.sort(function(a,b){return b-a});
+    pcs.forEach(function(p){
+      if(p<=0)return; if(p>L){tooLong=true;return}
+      var need=Math.min(p+k,L),ok=false;
+      for(var b=0;b<bins.length;b++){if(bins[b]>=need){bins[b]-=need;ok=true;break}}
+      if(!ok)bins.push(L-need);
     });
-    pieces.sort(function(a,b){return b.l-a.l});
-    pieces.forEach(function(p){
-      if(p.l<=0)return;
-      if(p.l>L){tooLong=true;return}
-      var need=Math.min(p.l+k,L), placed=false;
-      for(var b=0;b<bins.length;b++){if(bins[b]>=need){bins[b]-=need;placed=true;break}}
-      if(!placed)bins.push(L-need);
-    });
-    var bars=bins.length, leftover=bins.reduce(function(a,b){return a+b},0);
-    document.getElementById("warn").textContent=tooLong?"Une pièce est plus longue que la barre, vérifiez les dimensions.":"";
-    var sumLen=doors.reduce(function(a,d){return a+d.len},0), alu=bars*v("barP");
-    var tCost=0,tSell=0,tGlass=0,rc="",rd="";
-    doors.forEach(function(d,i){
-      var glass=d.w*d.h/1000000, cost=(sumLen?alu*d.len/sumLen:0)+v("cornP")*v("cornN")+glass*v("glassP")+v("other");
+    var bars=bins.length,left=bins.reduce(function(a,b){return a+b},0),sumLen=ds.reduce(function(a,d){return a+d.len*d.q},0),alu=bars*v("barP");
+    $("warn").textContent=tooLong?"Une pièce est plus longue que la barre, vérifiez les dimensions.":"";
+    var tC=0,tS=0,tG=0,tQ=0,tH=0,rc="",rd="",pl="";
+    ds.forEach(function(d){
+      var gl=d.w*d.h/1e6,cost=(sumLen?alu*d.len/sumLen:0)+v("cornP")*v("cornN")+gl*v("gp"+d.g)+d.hc*v("hingeP")+v("other");
       var sell=Math.round(cost*(1+v("margin")/100)*100)/100;
-      tCost+=cost;tSell+=sell;tGlass+=glass;
+      tC+=cost*d.q;tS+=sell*d.q;tG+=gl*d.q;tQ+=d.q;tH+=d.hc*d.q;
       var dim=f(d.h)+" × "+f(d.w);
-      rc+="<tr><td>"+dim+"</td><td>"+f(cost)+"</td><td>"+f(sell)+"</td></tr>";
-      rd+="<tr><td>"+(i+1)+"</td><td>"+dim+"</td><td>"+f(sell)+"</td></tr>";
+      rc+="<tr><td>"+d.n+" · "+dim+"</td><td>"+d.q+"</td><td>"+f(cost*d.q)+"</td><td>"+f(sell*d.q)+"</td></tr>";
+      rd+="<tr><td>"+d.n+"</td><td>"+dim+"</td><td>"+GL[d.g]+"</td><td>"+d.q+"</td><td>"+f(sell)+"</td><td>"+f(sell*d.q)+"</td></tr>";
+      pl+='<figure class="pl"><figcaption><b>Porte '+d.n+'</b> · Qté '+d.q+' · Verre '+GL[d.g].toLowerCase()+' · '+d.hc+' charnières</figcaption>'+build(d,false).svg+'</figure>';
     });
-    document.getElementById("rowsC").innerHTML=rc;
-    document.getElementById("rowsD").innerHTML=rd;
-    set("sell",tSell);set("dTotal",tSell);set("tCost",tCost);set("tSell",tSell);set("tProfit",tSell-tCost);
-    set("tBars",bars);set("tLeft",leftover);set("tCorn",v("cornN")*doors.length);set("tGlass",tGlass);
-    document.getElementById("dClient").textContent=document.getElementById("client").value.trim()||"—";
+    $("rowsD").innerHTML=rd;$("plans").innerHTML=pl;set("sell",tS);set("dTotal",tS);
+    if(owner){
+      $("rowsC").innerHTML=rc;set("tCost",tC);set("tSell",tS);set("tProfit",tS-tC);set("tQty",tQ);
+      set("tBars",bars);set("tLeft",left);set("tCorn",v("cornN")*tQ);set("tHinge",tH);set("tGlass",tG);
+      var o={};["barP","cornP","cornN","hingeP","other","margin","nV","nH","barL","kerf","edge"].forEach(function(i){o[i]=v(i)});
+      o.gp=[v("gp0"),v("gp1"),v("gp2"),v("gp3")];o.salt=P.salt;o.hash=P.hash;
+      $("pricesOut").value="window.PRICES="+JSON.stringify(o,null,1)+";\n";
+    }
+    $("dClient").textContent=$("cName").value.trim()||"—";$("dTel").textContent=$("cTel").value.trim()||"—";$("dAddr").textContent=$("cAddr").value.trim()||"—";
   }
-  document.getElementById("dDate").textContent=new Date().toLocaleDateString("fr-FR");
-  ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+  function onIn(e){
+    var t=e.target,r=t.closest?t.closest(".dc"):null;if(!r)return;
+    if(t.classList.contains("hi")){var i=+t.dataset.i,h=num(r,"h");r._hp[i]=Math.max(0,Math.min(h,parseFloat(t.value)||0));r._auto=false;moveH(r,i)}
+    else if(t.dataset.k==="h"||t.dataset.k==="w"||t.dataset.k==="g")refresh(r);
+    calc();
+  }
+  box.addEventListener("input",onIn);box.addEventListener("change",onIn);
+  box.addEventListener("click",function(e){
+    var t=e.target,r=t.closest(".dc");if(!r)return;
+    if(t.className==="x"){box.removeChild(r);renum();calc();return}
+    var h=num(r,"h");if(h<=0)return;
+    if(t.classList.contains("pm")){
+      var n=r._hp.length,plus=t.dataset.a==="+";
+      if(r._auto!==false){r._cnt=Math.max(1,n+(plus?1:-1));sync(r)}
+      else{var a=r._hp.slice().sort(function(x,y){return x-y});
+        if(plus){var bi=0,bg=-1;for(var i=0;i<a.length-1;i++){if(a[i+1]-a[i]>bg){bg=a[i+1]-a[i];bi=i}}a.push(a.length>1?Math.round((a[bi]+a[bi+1])/2):Math.round(h/2))}
+        else if(a.length>1)a.pop();
+        r._hp=a.sort(function(x,y){return x-y})}
+      draw(r);calc();
+    }else if(t.classList.contains("rp")){r._auto=true;r._cnt=r._hp.length||null;sync(r);draw(r);calc()}
+  });
+  box.addEventListener("pointerdown",function(e){
+    var t=e.target;if(!(t.tagName&&t.tagName.toLowerCase()==="rect"&&t.hasAttribute("data-i")))return;
+    drag={r:t.closest(".dc"),i:+t.getAttribute("data-i")};t.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  box.addEventListener("pointermove",function(e){
+    if(!drag)return;var r=drag.r,h=num(r,"h"),rc=r.querySelector("svg").getBoundingClientRect();
+    var y=(e.clientY-rc.top)/rc.height*VH,pos=Math.max(0,Math.min(h,Math.round((y-Y0)/(PH/h)/5)*5));
+    r._hp[drag.i]=pos;r._auto=false;var n=r.querySelector('.hi[data-i="'+drag.i+'"]');if(n)n.value=pos;moveH(r,drag.i);calc();
+  });
+  var endDrag=function(){drag=null};box.addEventListener("pointerup",endDrag);box.addEventListener("pointercancel",endDrag);
+  $("addDoor").addEventListener("click",function(){addRow(0,0,1,0);renum();box.lastChild.querySelector('[data-k="h"]').focus();calc()});
+  function setOwner(on){owner=on;document.body.classList.toggle("owner",on);if(!on){applyPrices();$("rowsC").innerHTML="";$("pricesOut").value="";["tCost","tSell","tProfit","tQty","tBars","tLeft","tCorn","tHinge","tGlass"].forEach(function(i){$(i).textContent="0"})}refreshAll()}
+  $("ownerBtn").addEventListener("click",function(){$("ownerBox").hidden=!$("ownerBox").hidden});
+  $("pinGo").addEventListener("click",function(){
+    var now=Date.now();if(now<lockUntil){$("pinMsg").textContent="Réessayez dans "+Math.ceil((lockUntil-now)/1000)+" s.";return}
+    if(P.hash&&P.salt&&pinHash($("pin").value.trim(),P.salt)===P.hash){fails=0;$("pin").value="";$("pinMsg").textContent="";$("ownerBox").hidden=true;setOwner(true)}
+    else{fails++;$("pinMsg").textContent="Code incorrect.";if(fails>=3){lockUntil=now+30000;fails=0}}
+  });
+  $("ownerOff").addEventListener("click",function(){setOwner(false);window.scrollTo(0,0)});
+  $("copyPrices").addEventListener("click",function(){
+    var t=$("pricesOut");t.select();
+    (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){$("copyMsg").textContent="Copié."},function(){$("copyMsg").textContent="Sélectionnez le texte et copiez-le."});
+  });
+  applyPrices();
+  addRow(2360,450,1,1);addRow(2680,390,2,2);addRow(1180,430,1,3);renum();
+  $("dDate").textContent=new Date().toLocaleDateString("fr-FR");
+  ids.forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
+  ["edge","side"].forEach(function(id){$(id).addEventListener("input",refreshAll);$(id).addEventListener("change",refreshAll)});
   calc();
 })();
 </script>
