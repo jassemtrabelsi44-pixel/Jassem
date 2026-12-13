@@ -157,6 +157,35 @@ tbody td{padding:10px 6px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--head);color:var(--head-ink);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(0,0,0,.22);border-top:2px solid var(--accent);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
 .bar b{font-family:var(--fd);font-size:1.7rem;letter-spacing:0;color:#4CC3E0;font-variant-numeric:tabular-nums}
 @media print{section{box-shadow:none;animation:none}.devis{border:0}.bar{display:none}}
+
+.tab{display:none}.tab.on{display:block}
+.brand{padding:14px 16px 12px;position:sticky;top:0;z-index:25}
+.brand-in{align-items:center}.brand svg{width:42px;height:42px}.brand .n{font-size:1.6rem}
+.call{margin-left:auto;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#06222B;font-size:1.3rem;text-decoration:none;position:relative}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:.72rem;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabs button.on{color:var(--accent);font-weight:700}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:none;bottom:calc(56px + env(safe-area-inset-bottom,0px));padding:10px 18px}
+body[data-tab="devis"] .bar{display:flex}
+main{padding-bottom:150px}
+.hh{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border:0}
+.hh h1{color:var(--accent-ink);font-size:2rem;line-height:1.1;margin:0 0 8px}.hh p{margin:0 0 16px;opacity:.9}
+.cta{width:100%;font:inherit;font-weight:700;font-size:1.05rem;padding:14px;border:0;border-radius:12px;background:var(--surface);color:var(--accent);cursor:pointer}
+a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);color:var(--accent-ink);flex:1}
+.ob.big{display:block;width:100%;padding:14px;font-weight:700}
+.svc{display:grid;gap:12px;margin-bottom:14px}
+.sv{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.sv svg{width:110px;height:82px;border-radius:10px;flex:none}.sv b{font-family:var(--fd);font-size:1.15rem;display:block}.sv span{color:var(--muted);font-size:.9rem}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.chip{flex:none;font:inherit;font-size:.9rem;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gi{margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}
+.gw{position:relative;aspect-ratio:4/3;background:#10202b}.gw svg,.gw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gi figcaption{padding:8px 10px;font-size:.85rem;font-weight:600}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:none;align-items:center;justify-content:center}#lb.on{display:flex}#lb img{max-width:96%;max-height:90%;border-radius:8px}
+@media print{.tab:not(#t-devis){display:none!important}}
 </style>
 </head>
 <body>
@@ -172,9 +201,18 @@ tbody td{padding:10px 6px}
       <div class="n">Jassem</div>
       <div class="t">menuisier aluminium</div>
     </div>
-  </div>
+  <a class="call" href="tel:+21654566669" aria-label="Appeler">✆</a></div>
 </header>
 <main>
+  <div class="tab on noprint" id="t-home">
+    <section class="hh"><h1>Menuiserie aluminium sur mesure</h1><p>Dressings, portes en aluminium et verre, cuisines. Calculez votre devis en quelques secondes.</p>
+    <button type="button" class="cta" data-go="devis">Calculer mon devis</button>
+    <div class="own"><a class="ob" href="tel:+21654566669">Appeler</a><a class="ob" id="hWa" href="#">WhatsApp</a></div></section>
+    <h2>Nos services</h2><div class="svc" id="svc"></div>
+    <section><h2>Comment ça marche</h2>
+    <div class="res"><span><b>1.</b> Entrez vos mesures</span></div><div class="res"><span><b>2.</b> Choisissez le verre et les charnières</span></div><div class="res"><span><b>3.</b> Recevez votre prix et envoyez-le par WhatsApp</span></div></section>
+  </div>
+  <div class="tab" id="t-devis">
   <h1 class="noprint">Calculateur de portes</h1>
   <p class="sub noprint">Modifiez les valeurs, les résultats se mettent à jour tout de suite.</p>
 
@@ -276,11 +314,19 @@ tbody td{padding:10px 6px}
     <p class="dnote" id="copyMsg"></p>
   </section>
 
-  <footer class="noprint" style="text-align:center;margin-top:20px">
+  </div>
+  <div class="tab noprint" id="t-gal"><h1>Nos réalisations</h1><p class="sub">Touchez un modèle pour demander un devis.</p><div class="chips" id="chips"></div><div class="gal" id="gal"></div></div>
+  <div class="tab noprint" id="t-contact"><h1>Contact</h1><p class="sub">Jassem menuisier aluminium</p>
+    <section><div class="own" style="flex-direction:column;gap:10px"><a class="ob big" href="tel:+21654566669">✆ 54 566 669</a><a class="ob big" id="cWa" href="#">Écrire sur WhatsApp</a><button type="button" class="ob big" id="shareApp">Partager l’application</button></div></section>
+    <footer class="noprint" style="text-align:center;margin-top:20px">
     <button type="button" class="lnk" id="ownerBtn">Espace propriétaire</button>
     <div id="ownerBox" hidden><div class="own"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Code"><button type="button" id="pinGo">Ouvrir</button></div><p class="dnote" id="pinMsg"></p></div>
   </footer>
+
+  </div>
 </main>
+<nav class="tabs noprint"><button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button type="button" data-tab="devis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Devis</button><button type="button" data-tab="gal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Réalisations</button><button type="button" data-tab="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Contact</button></nav>
+<div id="lb" class="noprint"><img alt=""></div>
 <div class="bar noprint"><span>Total du devis</span><span><b id="barTot">0</b> dinars</span></div>
 <script src="prices.js"></script>
 <script>
@@ -407,7 +453,7 @@ tbody td{padding:10px 6px}
       $("rowsC").innerHTML=rc;set("tCost",tC);set("tSell",tS);set("tProfit",aft-tC);set("tQty",tQ);
       set("tBars",bars);set("tLeft",left);set("tCorn",v("cornN")*tQ);set("tHinge",tH);set("tGlass",tG);
       var o={};["barP","cornP","cornN","hingeP","other","margin","nV","nH","barL","kerf","edge"].forEach(function(i){o[i]=v(i)});
-      o.gp=[v("gp0"),v("gp1"),v("gp2"),v("gp3")];o.remise=v("remise");o.tva=v("tva");o.wa=($("waNum").value||"").replace(/\D/g,"");o.salt=P.salt;o.hash=P.hash;
+      o.gp=[v("gp0"),v("gp1"),v("gp2"),v("gp3")];o.remise=v("remise");o.tva=v("tva");o.wa=($("waNum").value||"").replace(/\D/g,"");o.tel=P.tel||"54566669";o.gallery=P.gallery||[];o.salt=P.salt;o.hash=P.hash;
       $("pricesOut").value="window.PRICES="+JSON.stringify(o,null,1)+";\n";
     }
     $("dClient").textContent=$("cName").value.trim()||"—";$("dTel").textContent=$("cTel").value.trim()||"—";$("dAddr").textContent=$("cAddr").value.trim()||"—";
@@ -444,7 +490,7 @@ tbody td{padding:10px 6px}
   });
   var endDrag=function(){drag=null};box.addEventListener("pointerup",endDrag);box.addEventListener("pointercancel",endDrag);
   $("addDoor").addEventListener("click",function(){addRow(0,0,1,0);renum();box.lastChild.querySelector('[data-k="h"]').focus();calc()});
-  function setOwner(on){owner=on;document.body.classList.toggle("owner",on);if(!on){applyPrices();$("rowsC").innerHTML="";$("pricesOut").value="";["tCost","tSell","tProfit","tQty","tBars","tLeft","tCorn","tHinge","tGlass"].forEach(function(i){$(i).textContent="0"})}refreshAll()}
+  function setOwner(on){owner=on;if(on)show("devis");document.body.classList.toggle("owner",on);if(!on){applyPrices();$("rowsC").innerHTML="";$("pricesOut").value="";["tCost","tSell","tProfit","tQty","tBars","tLeft","tCorn","tHinge","tGlass"].forEach(function(i){$(i).textContent="0"})}refreshAll()}
   $("ownerBtn").addEventListener("click",function(){$("ownerBox").hidden=!$("ownerBox").hidden});
   $("pinGo").addEventListener("click",function(){
     var now=Date.now();if(now<lockUntil){$("pinMsg").textContent="Réessayez dans "+Math.ceil((lockUntil-now)/1000)+" s.";return}
@@ -492,11 +538,36 @@ tbody td{padding:10px 6px}
     if(last.rem>0)t+="\nRemise : "+f(last.rem)+" %";
     if(last.tvR>0)t+="\nTVA : "+f(last.tvR)+" %";
     t+="\n*Total : "+f(last.fin)+" dinars*";
-    var dg=String(owner?$("cTel").value:(P.wa||"")).replace(/\D/g,"");if(owner&&dg.length===8)dg="216"+dg;
+    var dg=String(owner?$("cTel").value:(P.wa||"21654566669")).replace(/\D/g,"");if(owner&&dg.length===8)dg="216"+dg;
     window.open("https://wa.me/"+dg+"?text="+encodeURIComponent(t),"_blank");
   });
   renderSaved();
-  addRow(2360,450,1,1);addRow(2680,390,2,2);addRow(1180,430,1,3);renum();
+  var WAN=P.wa||"21654566669";if(!$("waNum").value)$("waNum").value=WAN;
+  function show(n){var t=document.querySelectorAll(".tab"),b=document.querySelectorAll(".tabs button");for(var i=0;i<t.length;i++)t[i].classList.toggle("on",t[i].id==="t-"+n);for(i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].dataset.tab===n);document.body.dataset.tab=n;window.scrollTo(0,0)}
+  document.addEventListener("click",function(e){var t=e.target.closest("[data-tab],[data-go]");if(t)show(t.dataset.tab||t.dataset.go)});
+  function ill(c){
+    var g='<defs><linearGradient id="gg'+c+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16303f"/><stop offset="1" stop-color="#0b161e"/></linearGradient></defs><rect width="200" height="150" fill="url(#gg'+c+')"/>',al='#aebcc6',o='';
+    if(c==="dressing"){o='<rect x="18" y="14" width="164" height="122" rx="4" fill="#0f1c25" stroke="'+al+'" stroke-width="4"/>';[["#5d6b74",30],["#8e9aa2",78],["#8a6a4c",126]].forEach(function(p){o+='<rect x="'+p[1]+'" y="24" width="44" height="102" fill="'+p[0]+'" stroke="'+al+'" stroke-width="2"/><polygon points="'+(p[1]+4)+',26 '+(p[1]+20)+',26 '+(p[1]+4)+',70" fill="#fff" opacity=".18"/><rect x="'+(p[1]+36)+'" y="68" width="3" height="22" rx="1.5" fill="#e8edf0"/>'})}
+    else if(c==="alu"){o='<rect x="62" y="12" width="76" height="130" rx="4" fill="#cfd8de" stroke="#8ea0ac" stroke-width="2"/><rect x="72" y="22" width="56" height="110" fill="#5d6b74"/><polygon points="76,24 100,24 76,80" fill="#fff" opacity=".2"/><rect x="120" y="70" width="4" height="26" rx="2" fill="#e8edf0"/>'}
+    else{o='<rect x="14" y="16" width="172" height="46" rx="3" fill="#24394a" stroke="'+al+'" stroke-width="2"/><rect x="14" y="76" width="172" height="52" rx="3" fill="#24394a" stroke="'+al+'" stroke-width="2"/><rect x="10" y="68" width="180" height="8" fill="#8ea0ac"/>';for(var i=1;i<4;i++)o+='<line x1="'+(14+i*43)+'" y1="16" x2="'+(14+i*43)+'" y2="62" stroke="'+al+'"/><line x1="'+(14+i*43)+'" y1="76" x2="'+(14+i*43)+'" y2="128" stroke="'+al+'"/>';for(i=0;i<4;i++)o+='<rect x="'+(40+i*43)+'" y="54" width="14" height="3" rx="1.5" fill="#e8edf0"/><rect x="'+(40+i*43)+'" y="84" width="14" height="3" rx="1.5" fill="#e8edf0"/>'}
+    return '<svg viewBox="0 0 200 150" role="img" aria-label="'+c+'">'+g+o+'</svg>';
+  }
+  var SV=[{cat:"dressing",title:"Dressings coulissants",sub:"Portes sur mesure, verre fumé, bronze ou gris miroir"},{cat:"alu",title:"Portes aluminium et verre",sub:"Cadre aluminium solide, charnières posées avec précision"},{cat:"cuisine",title:"Cuisines en aluminium",sub:"Meubles de cuisine sur mesure"}];
+  $("svc").innerHTML=SV.map(function(x){return '<div class="sv" data-q="'+x.cat+'">'+ill(x.cat)+'<div><b>'+x.title+'</b><span>'+x.sub+'</span></div></div>'}).join("");
+  function waLink(msg){return "https://wa.me/"+String(WAN).replace(/\D/g,"")+"?text="+encodeURIComponent(msg)}
+  $("hWa").href=waLink("Bonjour, je souhaite un devis.");$("cWa").href=waLink("Bonjour, je souhaite un devis.");
+  var CATS=[["all","Tout"],["dressing","Dressings"],["alu","Portes aluminium"],["cuisine","Cuisines"]],GAL=(P.gallery&&P.gallery.length)?P.gallery:SV.map(function(x){return {cat:x.cat,title:x.title}}),cat="all";
+  function drawGal(){
+    $("chips").innerHTML=CATS.map(function(c){return '<button type="button" class="chip'+(c[0]===cat?" on":"")+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join("");
+    $("gal").innerHTML=GAL.map(function(x,i){return {x:x,i:i}}).filter(function(o){return cat==="all"||o.x.cat===cat}).map(function(o){return '<figure class="gi" data-i="'+o.i+'"><div class="gw">'+ill(o.x.cat)+(o.x.src?'<img src="'+esc(o.x.src)+'" loading="lazy" alt="'+esc(o.x.title||"")+'" onerror="this.style.display=\'none\'">':"")+'</div><figcaption>'+esc(o.x.title||"")+'</figcaption></figure>'}).join("");
+  }
+  $("chips").addEventListener("click",function(e){var c=e.target.dataset.c;if(c){cat=c;drawGal()}});
+  $("gal").addEventListener("click",function(e){var f=e.target.closest(".gi");if(!f)return;var x=GAL[+f.dataset.i];if(x.src){$("lb").querySelector("img").src=x.src;$("lb").classList.add("on")}else window.open(waLink("Bonjour, je souhaite un devis pour : "+x.title),"_blank")});
+  $("svc").addEventListener("click",function(e){var s=e.target.closest(".sv");if(s){cat=s.dataset.q;drawGal();show("gal")}});
+  $("lb").addEventListener("click",function(){$("lb").classList.remove("on")});
+  $("shareApp").addEventListener("click",function(){var u=location.href.split("?")[0];if(navigator.share)navigator.share({title:"Jassem menuisier aluminium",url:u}).catch(function(){});else window.open(waLink("Application Jassem : "+u),"_blank")});
+  drawGal();show("home");
+  addRow(0,0,1,0);renum();
   $("dDate").textContent=new Date().toLocaleDateString("fr-FR");
   ids.forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
   ["edge","side"].forEach(function(id){$(id).addEventListener("input",refreshAll);$(id).addEventListener("change",refreshAll)});
