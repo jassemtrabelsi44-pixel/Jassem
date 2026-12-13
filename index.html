@@ -186,6 +186,14 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
 .gi figcaption{padding:8px 10px;font-size:.85rem;font-weight:600}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:none;align-items:center;justify-content:center}#lb.on{display:flex}#lb img{max-width:96%;max-height:90%;border-radius:8px}
 @media print{.tab:not(#t-devis){display:none!important}}
+.owner-tab{display:none!important}body.owner .owner-tab{display:flex!important}
+.row3{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;margin-bottom:8px}.row3.hd{color:var(--muted);font-size:.8rem}
+.row3 input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);text-align:center;font:inherit;width:100%}
+.bd{padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:700;background:var(--soft);color:var(--ink);white-space:nowrap}
+.bd.fab{background:#f6d58a;color:#4a3300}.bd.pret{background:#9be3b4;color:#0b3a1e}.bd.livre{background:var(--line);color:var(--muted)}
+.oc{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--surface2)}
+.al{background:#fde2c8;color:#5a2d00;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:.9rem}
+#bkBox{width:100%;min-height:90px;margin-top:8px;font:12px monospace;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);padding:8px}
 </style>
 </head>
 <body>
@@ -252,7 +260,14 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
     <div class="row"><label for="gp3">Verre bronze, au m² (dinars)</label><input id="gp3" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
     <div class="row"><label for="hingeP">Prix d’une charnière (dinars)</label><input id="hingeP" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
     <div class="row"><label for="other">Autres frais par porte (main-d’œuvre…)</label><input id="other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
-    <div class="row"><label for="margin">Marge sur le coût (%)</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+    <div class="row"><label for="margin">Marge des portes de petite surface (%)</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+    <p class="hint">Plus la porte est grande, plus la marge baisse. Surface = largeur × hauteur d’une porte, en m².</p>
+    <div class="row"><label for="a1">Palier 1 : à partir de (m²)</label><input id="a1" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+    <div class="row"><label for="m2">Marge à partir du palier 1 (%)</label><input id="m2" type="number" inputmode="decimal" min="0" step="any" value="25"></div>
+    <div class="row"><label for="a2">Palier 2 : à partir de (m²)</label><input id="a2" type="number" inputmode="decimal" min="0" step="any" value="1.5"></div>
+    <div class="row"><label for="m3">Marge à partir du palier 2 (%)</label><input id="m3" type="number" inputmode="decimal" min="0" step="any" value="20"></div>
+    <div class="row"><label for="a3">Palier 3 : à partir de (m²)</label><input id="a3" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
+    <div class="row"><label for="m4">Marge à partir du palier 3 (%)</label><input id="m4" type="number" inputmode="decimal" min="0" step="any" value="15"></div>
     <div class="row"><label for="remise">Remise sur le total (%)</label><input id="remise" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
     <div class="row"><label for="tva">TVA (%)</label><input id="tva" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
     <div class="row"><label for="waNum">WhatsApp de l’atelier (avec indicatif, ex. 216…)</label><input id="waNum" type="tel" inputmode="tel" value=""></div>
@@ -316,6 +331,15 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
 
   </div>
   <div class="tab noprint" id="t-gal"><h1>Nos réalisations</h1><p class="sub">Touchez un modèle pour demander un devis.</p><div class="chips" id="chips"></div><div class="gal" id="gal"></div></div>
+  <div class="tab noprint" id="t-atelier"><h1>Atelier</h1><p class="sub">Commandes, stock et consommation. Les données sont enregistrées sur ce téléphone.</p>
+    <section><h2>Alertes</h2><div id="aAlerts"></div></section>
+    <section><h2>Commandes</h2><p class="dnote">Créez une commande depuis « Devis enregistrés » avec le bouton Fabriquer.</p><div id="aOrders"></div><p class="dnote" id="aMsg"></p></section>
+    <section><h2>Stock</h2><div class="row3 hd"><span></span><span>Stock</span><span>Alerte à</span></div><div id="aStock"></div></section>
+    <section><h2>Consommation</h2><div id="aCons"></div></section>
+    <section><h2>Sauvegarde</h2><p class="dnote">Copiez la sauvegarde pour ne rien perdre si vous changez de téléphone.</p>
+    <div class="own"><button type="button" id="bkCopy">Copier la sauvegarde</button><button type="button" id="bkRest">Restaurer</button></div>
+    <textarea id="bkBox" placeholder="La sauvegarde apparaît ici. Pour restaurer, collez-la ici puis touchez Restaurer."></textarea><p class="dnote" id="bkMsg"></p></section>
+  </div>
   <div class="tab noprint" id="t-contact"><h1>Contact</h1><p class="sub">Jassem menuisier aluminium</p>
     <section><div class="own" style="flex-direction:column;gap:10px"><a class="ob big" href="tel:+21654566669">✆ 54 566 669</a><a class="ob big" id="cWa" href="#">Écrire sur WhatsApp</a><button type="button" class="ob big" id="shareApp">Partager l’application</button></div></section>
     <footer class="noprint" style="text-align:center;margin-top:20px">
@@ -325,7 +349,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
 
   </div>
 </main>
-<nav class="tabs noprint"><button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button type="button" data-tab="devis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Devis</button><button type="button" data-tab="gal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Réalisations</button><button type="button" data-tab="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Contact</button></nav>
+<nav class="tabs noprint"><button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button type="button" data-tab="devis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Devis</button><button type="button" data-tab="gal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Réalisations</button><button type="button" class="owner-tab" data-tab="atelier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l6 4V9l6 4V4h4v16z"/></svg>Atelier</button><button type="button" data-tab="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Contact</button></nav>
 <div id="lb" class="noprint"><img alt=""></div>
 <div class="bar noprint"><span>Total du devis</span><span><b id="barTot">0</b> dinars</span></div>
 <script src="prices.js"></script>
@@ -333,7 +357,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
 (function(){
   var $=function(i){return document.getElementById(i)};
   var GL=["Clair","Fumé","Gris miroir","Bronze"], GC=["#cfe9f3","#6b7378","#aeb7bd","#a98a6a"];
-  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","gp0","gp1","gp2","gp3","hingeP","other","margin","remise","tva","waNum","cName","cTel","cAddr"];
+  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","gp0","gp1","gp2","gp3","hingeP","other","margin","a1","m2","a2","m3","a3","m4","remise","tva","waNum","cName","cTel","cAddr"];
   var P=window.PRICES||{},owner=false,fails=0,lockUntil=0;
   function sha256(ascii){
     function rr(v,a){return (v>>>a)|(v<<(32-a))}
@@ -357,7 +381,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
   }
   function pinHash(p,salt){var h=sha256(salt+":"+p);for(var i=1;i<5000;i++)h=sha256(h);return h}
   function applyPrices(){
-    var m={barP:P.barP,cornP:P.cornP,cornN:P.cornN,hingeP:P.hingeP,other:P.other,margin:P.margin,remise:P.remise,tva:P.tva,waNum:P.wa,nV:P.nV,nH:P.nH,barL:P.barL,kerf:P.kerf,edge:P.edge};
+    var m={barP:P.barP,cornP:P.cornP,cornN:P.cornN,hingeP:P.hingeP,other:P.other,margin:P.margin,a1:P.a1,m2:P.m2,a2:P.a2,m3:P.m3,a3:P.a3,m4:P.m4,remise:P.remise,tva:P.tva,waNum:P.wa,nV:P.nV,nH:P.nH,barL:P.barL,kerf:P.kerf,edge:P.edge};
     for(var id in m){if(m[id]!=null)document.getElementById(id).value=m[id]}
     (P.gp||[]).forEach(function(x,i){document.getElementById("gp"+i).value=x});
   }
@@ -434,10 +458,10 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
     var tC=0,tS=0,tG=0,tQ=0,tH=0,rc="",rd="",pl="";
     ds.forEach(function(d){
       var gl=d.w*d.h/1e6,cost=(sumLen?alu*d.len/sumLen:0)+v("cornP")*v("cornN")+gl*v("gp"+d.g)+d.hc*v("hingeP")+v("other");
-      var sell=Math.round(cost*(1+v("margin")/100)*100)/100;d.sell=sell;
+      var mg=v("margin");if(v("a1")>0&&gl>=v("a1"))mg=v("m2");if(v("a2")>0&&gl>=v("a2"))mg=v("m3");if(v("a3")>0&&gl>=v("a3"))mg=v("m4");var sell=Math.round(cost*(1+mg/100)*100)/100;d.sell=sell;d.mg=mg;
       tC+=cost*d.q;tS+=sell*d.q;tG+=gl*d.q;tQ+=d.q;tH+=d.hc*d.q;
       var dim=f(d.h)+" × "+f(d.w);
-      rc+="<tr><td>"+d.n+" · "+dim+"</td><td>"+d.q+"</td><td>"+f(cost*d.q)+"</td><td>"+f(sell*d.q)+"</td></tr>";
+      rc+="<tr><td>"+d.n+" · "+dim+" · "+f(d.mg)+" %</td><td>"+d.q+"</td><td>"+f(cost*d.q)+"</td><td>"+f(sell*d.q)+"</td></tr>";
       rd+="<tr><td>"+d.n+"</td><td>"+dim+"</td><td>"+GL[d.g]+"</td><td>"+d.q+"</td><td>"+f(sell)+"</td><td>"+f(sell*d.q)+"</td></tr>";
       pl+='<figure class="pl"><figcaption><b>Porte '+d.n+'</b> · Qté '+d.q+' · Verre '+GL[d.g].toLowerCase()+' · '+d.hc+' charnières</figcaption>'+build(d,false).svg+'</figure>';
     });
@@ -452,7 +476,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
     if(owner){
       $("rowsC").innerHTML=rc;set("tCost",tC);set("tSell",tS);set("tProfit",aft-tC);set("tQty",tQ);
       set("tBars",bars);set("tLeft",left);set("tCorn",v("cornN")*tQ);set("tHinge",tH);set("tGlass",tG);
-      var o={};["barP","cornP","cornN","hingeP","other","margin","nV","nH","barL","kerf","edge"].forEach(function(i){o[i]=v(i)});
+      var o={};["barP","cornP","cornN","hingeP","other","margin","a1","m2","a2","m3","a3","m4","nV","nH","barL","kerf","edge"].forEach(function(i){o[i]=v(i)});
       o.gp=[v("gp0"),v("gp1"),v("gp2"),v("gp3")];o.remise=v("remise");o.tva=v("tva");o.wa=($("waNum").value||"").replace(/\D/g,"");o.tel=P.tel||"54566669";o.gallery=P.gallery||[];o.salt=P.salt;o.hash=P.hash;
       $("pricesOut").value="window.PRICES="+JSON.stringify(o,null,1)+";\n";
     }
@@ -490,7 +514,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
   });
   var endDrag=function(){drag=null};box.addEventListener("pointerup",endDrag);box.addEventListener("pointercancel",endDrag);
   $("addDoor").addEventListener("click",function(){addRow(0,0,1,0);renum();box.lastChild.querySelector('[data-k="h"]').focus();calc()});
-  function setOwner(on){owner=on;if(on)show("devis");document.body.classList.toggle("owner",on);if(!on){applyPrices();$("rowsC").innerHTML="";$("pricesOut").value="";["tCost","tSell","tProfit","tQty","tBars","tLeft","tCorn","tHinge","tGlass"].forEach(function(i){$(i).textContent="0"})}refreshAll()}
+  function setOwner(on){owner=on;if(!on&&document.body.dataset.tab==="atelier")show("home");if(on)show("devis");document.body.classList.toggle("owner",on);if(!on){applyPrices();$("rowsC").innerHTML="";$("pricesOut").value="";["tCost","tSell","tProfit","tQty","tBars","tLeft","tCorn","tHinge","tGlass"].forEach(function(i){$(i).textContent="0"})}refreshAll()}
   $("ownerBtn").addEventListener("click",function(){$("ownerBox").hidden=!$("ownerBox").hidden});
   $("pinGo").addEventListener("click",function(){
     var now=Date.now();if(now<lockUntil){$("pinMsg").textContent="Réessayez dans "+Math.ceil((lockUntil-now)/1000)+" s.";return}
@@ -511,7 +535,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
   function snap(){var o=[];for(var i=0;i<box.children.length;i++){var r=box.children[i];o.push({h:num(r,"h"),w:num(r,"w"),q:num(r,"q")||1,g:+r.querySelector('[data-k="g"]').value,hp:r._hp.slice(),auto:r._auto!==false,cnt:r._cnt||null})}return o}
   function renderSaved(){
     var l=lsGet("jd_list",[]);
-    $("saved").innerHTML=l.length?l.map(function(d,i){return '<div class="res"><span><b>'+esc(d.num)+'</b> · '+esc(d.client||"—")+'<br><small>'+esc(d.date)+' · '+f(d.total)+' dinars</small></span><span><button type="button" class="ob" data-o="'+i+'">Ouvrir</button> <button type="button" class="ob" data-d="'+i+'" aria-label="Supprimer">✕</button></span></div>'}).join(""):'<p class="dnote">Aucun devis enregistré.</p>';
+    $("saved").innerHTML=l.length?l.map(function(d,i){return '<div class="res"><span><b>'+esc(d.num)+'</b> · '+esc(d.client||"—")+'<br><small>'+esc(d.date)+' · '+f(d.total)+' dinars</small></span><span><button type="button" class="ob" data-o="'+i+'">Ouvrir</button> <button type="button" class="ob" data-f="'+i+'">Fabriquer</button> <button type="button" class="ob" data-d="'+i+'" aria-label="Supprimer">✕</button></span></div>'}).join(""):'<p class="dnote">Aucun devis enregistré.</p>';
   }
   function fillRows(rs){box.innerHTML="";rs.forEach(function(x){addRow(x.h,x.w,x.q,x.g,x)});if(!rs.length)addRow(0,0,1,0);renum()}
   $("saveDevis").addEventListener("click",function(){
@@ -526,6 +550,7 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
     var t=e.target,l=lsGet("jd_list",[]);
     if(t.dataset.o!=null){var d=l[+t.dataset.o];if(!d)return;$("cName").value=d.client;$("cTel").value=d.tel;$("cAddr").value=d.addr;fillRows(d.rows);cur=d.num;calc();window.scrollTo(0,0)}
     else if(t.dataset.d!=null){l.splice(+t.dataset.d,1);lsSet("jd_list",l);renderSaved()}
+    else if(t.dataset.f!=null){addOrder(+t.dataset.f)}
   });
   document.addEventListener("input",function(e){if(!e.target.closest("#ownerBox"))cur=null},true);
   $("waBtn").addEventListener("click",function(){
@@ -543,16 +568,16 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
   });
   renderSaved();
   var WAN=P.wa||"21654566669";if(!$("waNum").value)$("waNum").value=WAN;
-  function show(n){var t=document.querySelectorAll(".tab"),b=document.querySelectorAll(".tabs button");for(var i=0;i<t.length;i++)t[i].classList.toggle("on",t[i].id==="t-"+n);for(i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].dataset.tab===n);document.body.dataset.tab=n;window.scrollTo(0,0)}
+  function show(n){var t=document.querySelectorAll(".tab"),b=document.querySelectorAll(".tabs button");for(var i=0;i<t.length;i++)t[i].classList.toggle("on",t[i].id==="t-"+n);for(i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].dataset.tab===n);document.body.dataset.tab=n;if(n==="atelier")renderAtelier();window.scrollTo(0,0)}
   document.addEventListener("click",function(e){var t=e.target.closest("[data-tab],[data-go]");if(t)show(t.dataset.tab||t.dataset.go)});
   function ill(c){
     var g='<defs><linearGradient id="gg'+c+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16303f"/><stop offset="1" stop-color="#0b161e"/></linearGradient></defs><rect width="200" height="150" fill="url(#gg'+c+')"/>',al='#aebcc6',o='';
-    if(c==="dressing"){o='<rect x="18" y="14" width="164" height="122" rx="4" fill="#0f1c25" stroke="'+al+'" stroke-width="4"/>';[["#5d6b74",30],["#8e9aa2",78],["#8a6a4c",126]].forEach(function(p){o+='<rect x="'+p[1]+'" y="24" width="44" height="102" fill="'+p[0]+'" stroke="'+al+'" stroke-width="2"/><polygon points="'+(p[1]+4)+',26 '+(p[1]+20)+',26 '+(p[1]+4)+',70" fill="#fff" opacity=".18"/><rect x="'+(p[1]+36)+'" y="68" width="3" height="22" rx="1.5" fill="#e8edf0"/>'})}
+    if(c==="dressing"){o='<rect x="16" y="12" width="168" height="126" rx="4" fill="#0f1c25" stroke="'+al+'" stroke-width="4"/>';[["#5d6b74",26,0],["#8a6a4c",102,1]].forEach(function(p){o+='<rect x="'+p[1]+'" y="22" width="72" height="106" fill="'+p[0]+'" stroke="'+al+'" stroke-width="2.5"/><polygon points="'+(p[1]+5)+',24 '+(p[1]+30)+',24 '+(p[1]+5)+',76" fill="#fff" opacity=".18"/>';var hx=p[2]?p[1]+70:p[1]-3;o+='<rect x="'+hx+'" y="32" width="5" height="12" rx="1.5" fill="#e8edf0"/><rect x="'+hx+'" y="106" width="5" height="12" rx="1.5" fill="#e8edf0"/><rect x="'+(p[2]?p[1]+6:p[1]+60)+'" y="64" width="3" height="24" rx="1.5" fill="#e8edf0"/>'})}
     else if(c==="alu"){o='<rect x="62" y="12" width="76" height="130" rx="4" fill="#cfd8de" stroke="#8ea0ac" stroke-width="2"/><rect x="72" y="22" width="56" height="110" fill="#5d6b74"/><polygon points="76,24 100,24 76,80" fill="#fff" opacity=".2"/><rect x="120" y="70" width="4" height="26" rx="2" fill="#e8edf0"/>'}
     else{o='<rect x="14" y="16" width="172" height="46" rx="3" fill="#24394a" stroke="'+al+'" stroke-width="2"/><rect x="14" y="76" width="172" height="52" rx="3" fill="#24394a" stroke="'+al+'" stroke-width="2"/><rect x="10" y="68" width="180" height="8" fill="#8ea0ac"/>';for(var i=1;i<4;i++)o+='<line x1="'+(14+i*43)+'" y1="16" x2="'+(14+i*43)+'" y2="62" stroke="'+al+'"/><line x1="'+(14+i*43)+'" y1="76" x2="'+(14+i*43)+'" y2="128" stroke="'+al+'"/>';for(i=0;i<4;i++)o+='<rect x="'+(40+i*43)+'" y="54" width="14" height="3" rx="1.5" fill="#e8edf0"/><rect x="'+(40+i*43)+'" y="84" width="14" height="3" rx="1.5" fill="#e8edf0"/>'}
     return '<svg viewBox="0 0 200 150" role="img" aria-label="'+c+'">'+g+o+'</svg>';
   }
-  var SV=[{cat:"dressing",title:"Dressings coulissants",sub:"Portes sur mesure, verre fumé, bronze ou gris miroir"},{cat:"alu",title:"Portes aluminium et verre",sub:"Cadre aluminium solide, charnières posées avec précision"},{cat:"cuisine",title:"Cuisines en aluminium",sub:"Meubles de cuisine sur mesure"}];
+  var SV=[{cat:"dressing",title:"Dressings sur mesure",sub:"Portes sur mesure, verre fumé, bronze ou gris miroir"},{cat:"alu",title:"Portes aluminium et verre",sub:"Cadre aluminium solide, charnières posées avec précision"},{cat:"cuisine",title:"Cuisines en aluminium",sub:"Meubles de cuisine sur mesure"}];
   $("svc").innerHTML=SV.map(function(x){return '<div class="sv" data-q="'+x.cat+'">'+ill(x.cat)+'<div><b>'+x.title+'</b><span>'+x.sub+'</span></div></div>'}).join("");
   function waLink(msg){return "https://wa.me/"+String(WAN).replace(/\D/g,"")+"?text="+encodeURIComponent(msg)}
   $("hWa").href=waLink("Bonjour, je souhaite un devis.");$("cWa").href=waLink("Bonjour, je souhaite un devis.");
@@ -567,6 +592,60 @@ a.ob{text-decoration:none;display:inline-block;text-align:center}.hh .ob{backgro
   $("lb").addEventListener("click",function(){$("lb").classList.remove("on")});
   $("shareApp").addEventListener("click",function(){var u=location.href.split("?")[0];if(navigator.share)navigator.share({title:"Jassem menuisier aluminium",url:u}).catch(function(){});else window.open(waLink("Application Jassem : "+u),"_blank")});
   drawGal();show("home");
+  var ST=[["bars","Barres d’aluminium","u"],["g0","Verre clair","m²"],["g1","Verre fumé","m²"],["g2","Verre gris miroir","m²"],["g3","Verre bronze","m²"],["hinges","Charnières","u"],["corn","Cornières en fer","u"]];
+  var SL={attente:"En attente",fab:"En fabrication",pret:"Prêt",livre:"Livré"};
+  function amt(n,k){return k==="bars"?n.bars:k==="hinges"?n.hinges:k==="corn"?n.corn:n.g[+k.slice(1)]}
+  function needFor(rows){
+    var L=v("barL"),k=v("kerf"),nV=Math.round(v("nV")),nH=Math.round(v("nH")),pcs=[],bins=[],g=[0,0,0,0],hg=0,q=0;
+    rows.forEach(function(r){var n=Math.max(1,Math.round(r.q||1));q+=n;g[r.g]+=r.h*r.w/1e6*n;hg+=(r.hp||[]).length*n;for(var a=0;a<n;a++){for(var i=0;i<nV;i++)pcs.push(r.h);for(var j=0;j<nH;j++)pcs.push(r.w)}});
+    pcs.sort(function(a,b){return b-a});
+    pcs.forEach(function(p){if(p<=0||p>L)return;var need=Math.min(p+k,L),ok=false;for(var b=0;b<bins.length;b++){if(bins[b]>=need){bins[b]-=need;ok=true;break}}if(!ok)bins.push(L-need)});
+    return {bars:bins.length,g:g,hinges:hg,corn:Math.round(v("cornN"))*q};
+  }
+  function fmtNeed(n){var gl=[];n.g.forEach(function(x,i){if(x>0)gl.push(GL[i].toLowerCase()+" "+f(x)+" m²")});return "Aluminium "+n.bars+" barres · Verre "+(gl.join(", ")||"0")+" · "+n.hinges+" charnières · "+n.corn+" cornières"}
+  function today(){return new Date().toISOString().slice(0,10)}
+  function waTo(tel,msg){var d=String(tel||"").replace(/\D/g,"");if(d.length===8)d="216"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(msg)}
+  function addOrder(i){
+    var d=lsGet("jd_list",[])[i],o=lsGet("jo_orders",[]);if(!d)return;
+    if(o.some(function(x){return x.num===d.num})){$("saveMsg").textContent="La commande "+d.num+" existe déjà dans Atelier.";return}
+    o.unshift({num:d.num,client:d.client,tel:d.tel,addr:d.addr,total:d.total,status:"attente",date:today(),rows:d.rows,need:needFor(d.rows)});
+    lsSet("jo_orders",o);$("saveMsg").textContent="Commande "+d.num+" créée. Ouvrez l’onglet Atelier.";
+  }
+  function stock(){var s=lsGet("jo_stock",{});ST.forEach(function(x){if(!s[x[0]])s[x[0]]={q:0,min:0}});return s}
+  function renderAtelier(){
+    if(!owner)return;
+    var o=lsGet("jo_orders",[]),sk=stock(),cs=lsGet("jo_cons",[]);
+    $("aOrders").innerHTML=o.length?o.map(function(x,i){
+      var b=x.status==="attente"?'<button type="button" class="ob" data-a="fab" data-i="'+i+'">Lancer la fabrication</button>':x.status==="fab"?'<button type="button" class="ob" data-a="pret" data-i="'+i+'">Marquer prêt</button>':x.status==="pret"?'<button type="button" class="ob" data-a="notif" data-i="'+i+'">Prévenir le client (WhatsApp)</button> <button type="button" class="ob" data-a="livre" data-i="'+i+'">Livré</button>':"";
+      return '<div class="oc"><div class="res"><span><b>'+esc(x.num)+'</b> · '+esc(x.client||"—")+'<br><small>'+esc(x.date)+' · '+f(x.total)+' dinars</small></span><span class="bd '+x.status+'">'+SL[x.status]+'</span></div><p class="dnote">'+fmtNeed(x.need)+'</p><div class="own" style="justify-content:flex-start;flex-wrap:wrap">'+b+' <button type="button" class="ob" data-a="del" data-i="'+i+'" aria-label="Supprimer">✕</button></div></div>'}).join(""):'<p class="dnote">Aucune commande.</p>';
+    $("aStock").innerHTML=ST.map(function(x){var r=sk[x[0]];return '<div class="row3"><span>'+x[1]+' <small>('+x[2]+')</small></span><input type="number" inputmode="decimal" step="any" data-s="'+x[0]+'" data-f="q" value="'+r.q+'"><input type="number" inputmode="decimal" step="any" data-s="'+x[0]+'" data-f="min" value="'+r.min+'"></div>'}).join("");
+    renderAlerts();
+    var mo=today().slice(0,7),tot={bars:0,g:[0,0,0,0],hinges:0,corn:0};
+    cs.forEach(function(c){if(c.date.slice(0,7)===mo){tot.bars+=c.need.bars;tot.hinges+=c.need.hinges;tot.corn+=c.need.corn;c.need.g.forEach(function(v2,i){tot.g[i]+=v2})}});
+    $("aCons").innerHTML='<div class="res tot"><span>Ce mois-ci</span><b></b></div><p class="dnote">'+fmtNeed(tot)+'</p>'+cs.slice(0,8).map(function(c){return '<div class="res"><span><b>'+esc(c.num)+'</b> · '+esc(c.date)+'<br><small>'+fmtNeed(c.need)+'</small></span></div>'}).join("");
+  }
+  function renderAlerts(){
+    var sk=stock(),a=[];ST.forEach(function(x){var r=sk[x[0]];if(r.min>0&&r.q<=r.min)a.push('<div class="al">Stock bas : '+x[1]+' — reste '+f(r.q)+' '+x[2]+'</div>')});
+    $("aAlerts").innerHTML=a.join("")||'<p class="dnote">Aucune alerte.</p>';
+  }
+  $("aStock").addEventListener("input",function(e){var t=e.target;if(!t.dataset.s)return;var sk=stock();sk[t.dataset.s][t.dataset.f]=parseFloat(t.value)||0;lsSet("jo_stock",sk);renderAlerts()});
+  $("aOrders").addEventListener("click",function(e){
+    var t=e.target,a=t.dataset.a;if(!a)return;var o=lsGet("jo_orders",[]),x=o[+t.dataset.i];if(!x)return;$("aMsg").textContent="";
+    if(a==="del"){o.splice(+t.dataset.i,1)}
+    else if(a==="fab"){
+      var sk=stock(),low=[];ST.forEach(function(s){var n=amt(x.need,s[0]);sk[s[0]].q=Math.round((sk[s[0]].q-n)*100)/100;if(sk[s[0]].q<0)low.push(s[1])});
+      lsSet("jo_stock",sk);var cs=lsGet("jo_cons",[]);cs.unshift({num:x.num,date:today(),need:x.need});lsSet("jo_cons",cs.slice(0,300));
+      x.status="fab";if(low.length)$("aMsg").textContent="Attention : stock insuffisant pour "+low.join(", ")+".";
+    }else if(a==="pret")x.status="pret";
+    else if(a==="livre")x.status="livre";
+    else if(a==="notif"){
+      if(!String(x.tel||"").replace(/\D/g,"")){$("aMsg").textContent="Pas de numéro de téléphone pour ce client.";return}
+      window.open(waTo(x.tel,"Bonjour "+(x.client||"")+", bonne nouvelle ! Vos portes (devis n° "+x.num+") sont prêtes. Vous pouvez passer les récupérer. Merci de votre confiance. — Jassem menuisier aluminium, tél. 54 566 669"),"_blank");return;
+    }
+    lsSet("jo_orders",o);renderAtelier();
+  });
+  $("bkCopy").addEventListener("click",function(){var d={jd_seq:lsGet("jd_seq",0),jd_list:lsGet("jd_list",[]),jo_orders:lsGet("jo_orders",[]),jo_stock:lsGet("jo_stock",{}),jo_cons:lsGet("jo_cons",[])};$("bkBox").value=JSON.stringify(d);$("bkBox").select();(navigator.clipboard?navigator.clipboard.writeText($("bkBox").value):Promise.reject()).then(function(){$("bkMsg").textContent="Copié."},function(){$("bkMsg").textContent="Sélectionnez le texte et copiez-le."})});
+  $("bkRest").addEventListener("click",function(){try{var d=JSON.parse($("bkBox").value);["jd_seq","jd_list","jo_orders","jo_stock","jo_cons"].forEach(function(k){if(d[k]!=null)lsSet(k,d[k])});$("bkMsg").textContent="Restauré.";renderSaved();renderAtelier()}catch(er){$("bkMsg").textContent="Sauvegarde invalide."}});
   addRow(0,0,1,0);renum();
   $("dDate").textContent=new Date().toLocaleDateString("fr-FR");
   ids.forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
