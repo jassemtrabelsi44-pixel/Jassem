@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#1B2630">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jassem">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{
   box-sizing:border-box;
@@ -116,6 +116,47 @@ body.owner .owner-only{display:block!important}
 .own input{width:140px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
 .own button,.ob{font:inherit;padding:10px 14px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:6px;cursor:pointer}
 #pricesOut{width:100%;min-height:200px;font:12px/1.4 monospace;direction:ltr;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+
+/* ===== Interface v5 ===== */
+:root{--bg:#EAEEF2;--surface:#FFFFFF;--surface2:#F3F6F8;--ink:#12202B;--muted:#5B6B77;--line:#D3DBE1;--accent:#0E7490;--accent2:#164E63;--accent-ink:#FFFFFF;--soft:#E6ECF0;--head:#0E1A24;--head-ink:#EEF3F6;--shadow:0 1px 2px rgba(18,32,43,.06),0 10px 28px rgba(18,32,43,.08);--fd:"Barlow Semi Condensed","IBM Plex Sans",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1319;--surface:#151F28;--surface2:#1B2732;--ink:#E7EDF1;--muted:#93A3AF;--line:#27343F;--accent:#4CC3E0;--accent2:#2A8FB0;--accent-ink:#06222B;--soft:#1D2A35;--head:#070C10;--head-ink:#E7EDF1;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}}
+body{background:var(--bg)}
+main{padding-bottom:96px}
+.brand{background:linear-gradient(135deg,#0B151D 0%,#16303F 62%,#1F4A5E 100%);border-bottom:3px solid var(--accent);padding:22px 16px 20px;position:relative;overflow:hidden}
+.brand::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px);pointer-events:none}
+.brand-in{position:relative}
+.brand svg{width:54px;height:54px}
+.brand .n{font-family:var(--fd);font-size:2rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.brand .t{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+h1{font-family:var(--fd);font-size:1.7rem;font-weight:700;letter-spacing:.01em;margin:6px 0 2px}
+.sub{margin-bottom:16px}
+section{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){section{animation:none}}
+h2{font-family:var(--fd);font-size:1.25rem;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:1.15em;border-radius:3px;background:var(--accent);flex:none}
+.row input,.fl input,.dc input:not(.hi),select,.own input{min-height:46px;border-radius:10px;background:var(--surface2);font-variant-numeric:tabular-nums}
+.row input:focus-visible,.fl input:focus-visible,.dc input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.dc{background:var(--surface2);border-radius:14px;border-color:var(--line)}
+.dc .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.9rem;margin-left:4px}
+.dt b{font-family:var(--fd);font-size:1.1rem}
+.add{border-radius:12px;min-height:46px;font-weight:700}
+#addDoor{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);border-color:transparent;position:relative;overflow:hidden;padding:22px 20px}
+.hero::after{content:"";position:absolute;right:-16px;top:-26px;width:104px;height:160px;border:10px solid rgba(255,255,255,.15);border-radius:12px;transform:rotate(14deg)}
+.hero .small{opacity:.85;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+.hero .big{font-family:var(--fd);font-size:3.4rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.res{padding:10px 0}
+.tot{border-radius:10px}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:nth-child(even){background:var(--soft)}
+tbody td{padding:10px 6px}
+.devis{border-top:4px solid var(--accent)}
+.dh .l{font-family:var(--fd);font-size:1.3rem}
+.pl figcaption{font-family:var(--fd);font-size:1rem}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--head);color:var(--head-ink);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(0,0,0,.22);border-top:2px solid var(--accent);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.bar b{font-family:var(--fd);font-size:1.7rem;letter-spacing:0;color:#4CC3E0;font-variant-numeric:tabular-nums}
+@media print{section{box-shadow:none;animation:none}.devis{border:0}.bar{display:none}}
 </style>
 </head>
 <body>
@@ -174,6 +215,9 @@ body.owner .owner-only{display:block!important}
     <div class="row"><label for="hingeP">Prix d’une charnière (dinars)</label><input id="hingeP" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
     <div class="row"><label for="other">Autres frais par porte (main-d’œuvre…)</label><input id="other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
     <div class="row"><label for="margin">Marge sur le coût (%)</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+    <div class="row"><label for="remise">Remise sur le total (%)</label><input id="remise" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+    <div class="row"><label for="tva">TVA (%)</label><input id="tva" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+    <div class="row"><label for="waNum">WhatsApp de l’atelier (avec indicatif, ex. 216…)</label><input id="waNum" type="tel" inputmode="tel" value=""></div>
   </section>
 
   <section class="hero noprint">
@@ -204,16 +248,24 @@ body.owner .owner-only{display:block!important}
     <div class="plans" id="plans"></div>
   </section>
 
-  <section>
+  <section class="devis">
     <h2 class="noprint">Devis</h2>
     <button type="button" class="add noprint" onclick="window.print()">Imprimer ou enregistrer le devis en PDF</button>
+    <button type="button" class="add noprint" id="waBtn" style="margin-top:8px">Envoyer par WhatsApp</button>
     <div class="dh" style="margin-top:14px">
-      <div><div class="l">Jassem menuisier aluminium</div><div>Devis du <span id="dDate"></span></div></div>
+      <div><div class="l">Jassem menuisier aluminium</div><div>Devis <span id="dNum"></span>du <span id="dDate"></span></div></div>
       <div><div>Client : <b id="dClient">—</b></div><div>Tél. : <b id="dTel">—</b></div><div>Adresse : <b id="dAddr">—</b></div></div>
     </div>
     <div class="tw"><table><thead><tr><th>N°</th><th>Dimensions (mm)</th><th>Verre</th><th>Qté</th><th>Prix unit.</th><th>Total</th></tr></thead><tbody id="rowsD"></tbody>
-    <tfoot><tr><td colspan="5">Total (dinars)</td><td id="dTotal">0</td></tr></tfoot></table></div>
+    <tfoot id="dFoot"></tfoot></table></div>
     <p class="dnote">Prix estimatif, sous réserve de confirmation par Jassem menuisier aluminium.</p>
+  </section>
+
+  <section class="noprint owner-only">
+    <h2>Devis enregistrés</h2>
+    <div class="own"><button type="button" id="saveDevis">Enregistrer ce devis</button><button type="button" id="newDevis">Nouveau devis</button></div>
+    <p class="dnote" id="saveMsg"></p>
+    <div id="saved"></div>
   </section>
 
   <section class="noprint owner-only">
@@ -229,12 +281,13 @@ body.owner .owner-only{display:block!important}
     <div id="ownerBox" hidden><div class="own"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Code"><button type="button" id="pinGo">Ouvrir</button></div><p class="dnote" id="pinMsg"></p></div>
   </footer>
 </main>
+<div class="bar noprint"><span>Total du devis</span><span><b id="barTot">0</b> dinars</span></div>
 <script src="prices.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
   var GL=["Clair","Fumé","Gris miroir","Bronze"], GC=["#cfe9f3","#6b7378","#aeb7bd","#a98a6a"];
-  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","gp0","gp1","gp2","gp3","hingeP","other","margin","cName","cTel","cAddr"];
+  var ids=["nV","nH","barL","kerf","barP","cornP","cornN","gp0","gp1","gp2","gp3","hingeP","other","margin","remise","tva","waNum","cName","cTel","cAddr"];
   var P=window.PRICES||{},owner=false,fails=0,lockUntil=0;
   function sha256(ascii){
     function rr(v,a){return (v>>>a)|(v<<(32-a))}
@@ -258,7 +311,7 @@ body.owner .owner-only{display:block!important}
   }
   function pinHash(p,salt){var h=sha256(salt+":"+p);for(var i=1;i<5000;i++)h=sha256(h);return h}
   function applyPrices(){
-    var m={barP:P.barP,cornP:P.cornP,cornN:P.cornN,hingeP:P.hingeP,other:P.other,margin:P.margin,nV:P.nV,nH:P.nH,barL:P.barL,kerf:P.kerf,edge:P.edge};
+    var m={barP:P.barP,cornP:P.cornP,cornN:P.cornN,hingeP:P.hingeP,other:P.other,margin:P.margin,remise:P.remise,tva:P.tva,waNum:P.wa,nV:P.nV,nH:P.nH,barL:P.barL,kerf:P.kerf,edge:P.edge};
     for(var id in m){if(m[id]!=null)document.getElementById(id).value=m[id]}
     (P.gp||[]).forEach(function(x,i){document.getElementById("gp"+i).value=x});
   }
@@ -268,7 +321,7 @@ body.owner .owner-only{display:block!important}
   function set(id,n){$(id).textContent=f(n)}
   function auto(h){return h<=900?2:h<=1600?3:h<=2100?4:5}
   function num(r,k){return parseFloat(r.querySelector('[data-k="'+k+'"]').value)||0}
-  var box=$("doors"),drag=null;
+  var box=$("doors"),drag=null,last=null,cur=null;
   function autoPos(h,n){var e=Math.min(v("edge"),h/2),a=[];for(var i=0;i<n;i++)a.push(n===1?Math.round(h/2):Math.round(e+i*(h-2*e)/(n-1)));return a}
   function sync(r){var h=num(r,"h");if(h<=0){r._hp=[];return}if(r._auto!==false)r._hp=autoPos(h,r._cnt||auto(h));else r._hp=r._hp.map(function(x){return Math.min(x,h)})}
   function build(d,live){
@@ -300,7 +353,7 @@ body.owner .owner-only{display:block!important}
     var h=num(r,"h"),y=Y0+r._hp[i]*PH/h,g=r.querySelector('[data-hg="'+i+'"]'),n=r.querySelector('.hi[data-i="'+i+'"]');
     if(g)g.setAttribute("transform","translate(0 "+y+")");if(n)n.style.top=(y/VH*100)+"%";
   }
-  function addRow(h,w,q,g){
+  function addRow(h,w,q,g,opt){
     var r=document.createElement("div");r.className="dc";r._auto=true;r._hp=[];
     var o=GL.map(function(x,i){return '<option value="'+i+'"'+(i===g?" selected":"")+'>'+x+'</option>'}).join("");
     r.innerHTML='<div class="dt"><b>Porte <span class="n"></span></b><button type="button" class="x" aria-label="Supprimer la porte">✕</button></div>'+
@@ -309,6 +362,7 @@ body.owner .owner-only{display:block!important}
       '<div class="pw"></div><p class="hint" style="text-align:center">Tapez une cote (mm depuis le haut) ou faites glisser une charnière.</p><button type="button" class="rp">Répartir également</button>';
     r.querySelector('[data-k="h"]').value=h||"";r.querySelector('[data-k="w"]').value=w||"";r.querySelector('[data-k="q"]').value=q||1;
     box.appendChild(r);refresh(r);
+    if(opt){r._hp=opt.hp.slice();r._auto=opt.auto;r._cnt=opt.cnt;draw(r)}
   }
   function renum(){var n=box.querySelectorAll(".n");for(var i=0;i<n.length;i++)n[i].textContent=i+1}
   function parse(){
@@ -334,19 +388,26 @@ body.owner .owner-only{display:block!important}
     var tC=0,tS=0,tG=0,tQ=0,tH=0,rc="",rd="",pl="";
     ds.forEach(function(d){
       var gl=d.w*d.h/1e6,cost=(sumLen?alu*d.len/sumLen:0)+v("cornP")*v("cornN")+gl*v("gp"+d.g)+d.hc*v("hingeP")+v("other");
-      var sell=Math.round(cost*(1+v("margin")/100)*100)/100;
+      var sell=Math.round(cost*(1+v("margin")/100)*100)/100;d.sell=sell;
       tC+=cost*d.q;tS+=sell*d.q;tG+=gl*d.q;tQ+=d.q;tH+=d.hc*d.q;
       var dim=f(d.h)+" × "+f(d.w);
       rc+="<tr><td>"+d.n+" · "+dim+"</td><td>"+d.q+"</td><td>"+f(cost*d.q)+"</td><td>"+f(sell*d.q)+"</td></tr>";
       rd+="<tr><td>"+d.n+"</td><td>"+dim+"</td><td>"+GL[d.g]+"</td><td>"+d.q+"</td><td>"+f(sell)+"</td><td>"+f(sell*d.q)+"</td></tr>";
       pl+='<figure class="pl"><figcaption><b>Porte '+d.n+'</b> · Qté '+d.q+' · Verre '+GL[d.g].toLowerCase()+' · '+d.hc+' charnières</figcaption>'+build(d,false).svg+'</figure>';
     });
-    $("rowsD").innerHTML=rd;$("plans").innerHTML=pl;set("sell",tS);set("dTotal",tS);
+    var rem=Math.min(v("remise"),100),aft=tS*(1-rem/100),tvR=v("tva"),tvA=aft*tvR/100,fin=aft+tvA,ft="";
+    last={ds:ds,fin:fin,rem:rem,aft:aft,tvR:tvR,tvA:tvA,tS:tS};
+    if(rem>0||tvR>0)ft+='<tr><td colspan="5">Sous-total</td><td>'+f(tS)+'</td></tr>';
+    if(rem>0)ft+='<tr><td colspan="5">Remise ('+f(rem)+' %)</td><td>−'+f(tS-aft)+'</td></tr>';
+    if(tvR>0)ft+='<tr><td colspan="5">TVA ('+f(tvR)+' %)</td><td>'+f(tvA)+'</td></tr>';
+    ft+='<tr><td colspan="5">'+(tvR>0?"Total TTC":"Total")+' (dinars)</td><td>'+f(fin)+'</td></tr>';
+    $("dFoot").innerHTML=ft;$("rowsD").innerHTML=rd;$("plans").innerHTML=pl;set("sell",fin);set("barTot",fin);
+    $("dNum").textContent=owner?"n° "+(cur||nextNum())+" · ":"";
     if(owner){
-      $("rowsC").innerHTML=rc;set("tCost",tC);set("tSell",tS);set("tProfit",tS-tC);set("tQty",tQ);
+      $("rowsC").innerHTML=rc;set("tCost",tC);set("tSell",tS);set("tProfit",aft-tC);set("tQty",tQ);
       set("tBars",bars);set("tLeft",left);set("tCorn",v("cornN")*tQ);set("tHinge",tH);set("tGlass",tG);
       var o={};["barP","cornP","cornN","hingeP","other","margin","nV","nH","barL","kerf","edge"].forEach(function(i){o[i]=v(i)});
-      o.gp=[v("gp0"),v("gp1"),v("gp2"),v("gp3")];o.salt=P.salt;o.hash=P.hash;
+      o.gp=[v("gp0"),v("gp1"),v("gp2"),v("gp3")];o.remise=v("remise");o.tva=v("tva");o.wa=($("waNum").value||"").replace(/\D/g,"");o.salt=P.salt;o.hash=P.hash;
       $("pricesOut").value="window.PRICES="+JSON.stringify(o,null,1)+";\n";
     }
     $("dClient").textContent=$("cName").value.trim()||"—";$("dTel").textContent=$("cTel").value.trim()||"—";$("dAddr").textContent=$("cAddr").value.trim()||"—";
@@ -396,6 +457,45 @@ body.owner .owner-only{display:block!important}
     (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){$("copyMsg").textContent="Copié."},function(){$("copyMsg").textContent="Sélectionnez le texte et copiez-le."});
   });
   applyPrices();
+  function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function lsGet(k,d){try{var x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}
+  function lsSet(k,x){try{localStorage.setItem(k,JSON.stringify(x));return true}catch(e){return false}}
+  function numOf(n){return new Date().getFullYear()+"-"+("00"+n).slice(-3)}
+  function nextNum(){return numOf(lsGet("jd_seq",0)+1)}
+  function snap(){var o=[];for(var i=0;i<box.children.length;i++){var r=box.children[i];o.push({h:num(r,"h"),w:num(r,"w"),q:num(r,"q")||1,g:+r.querySelector('[data-k="g"]').value,hp:r._hp.slice(),auto:r._auto!==false,cnt:r._cnt||null})}return o}
+  function renderSaved(){
+    var l=lsGet("jd_list",[]);
+    $("saved").innerHTML=l.length?l.map(function(d,i){return '<div class="res"><span><b>'+esc(d.num)+'</b> · '+esc(d.client||"—")+'<br><small>'+esc(d.date)+' · '+f(d.total)+' dinars</small></span><span><button type="button" class="ob" data-o="'+i+'">Ouvrir</button> <button type="button" class="ob" data-d="'+i+'" aria-label="Supprimer">✕</button></span></div>'}).join(""):'<p class="dnote">Aucun devis enregistré.</p>';
+  }
+  function fillRows(rs){box.innerHTML="";rs.forEach(function(x){addRow(x.h,x.w,x.q,x.g,x)});if(!rs.length)addRow(0,0,1,0);renum()}
+  $("saveDevis").addEventListener("click",function(){
+    if(!last||!last.ds.length){$("saveMsg").textContent="Ajoutez d’abord une porte.";return}
+    var seq=lsGet("jd_seq",0)+1,l=lsGet("jd_list",[]),n=numOf(seq);
+    l.unshift({num:n,date:new Date().toLocaleDateString("fr-FR"),client:$("cName").value.trim(),tel:$("cTel").value,addr:$("cAddr").value,total:last.fin,rows:snap()});
+    if(lsSet("jd_seq",seq)&&lsSet("jd_list",l.slice(0,100))){cur=n;$("saveMsg").textContent="Devis n° "+n+" enregistré."}else $("saveMsg").textContent="Impossible d’enregistrer (stockage bloqué).";
+    renderSaved();calc();
+  });
+  $("newDevis").addEventListener("click",function(){["cName","cTel","cAddr"].forEach(function(i){$(i).value=""});fillRows([]);cur=null;$("saveMsg").textContent="";calc()});
+  $("saved").addEventListener("click",function(e){
+    var t=e.target,l=lsGet("jd_list",[]);
+    if(t.dataset.o!=null){var d=l[+t.dataset.o];if(!d)return;$("cName").value=d.client;$("cTel").value=d.tel;$("cAddr").value=d.addr;fillRows(d.rows);cur=d.num;calc();window.scrollTo(0,0)}
+    else if(t.dataset.d!=null){l.splice(+t.dataset.d,1);lsSet("jd_list",l);renderSaved()}
+  });
+  document.addEventListener("input",function(e){if(!e.target.closest("#ownerBox"))cur=null},true);
+  $("waBtn").addEventListener("click",function(){
+    if(!last||!last.ds.length)return;
+    var t="*Jassem menuisier aluminium*\nDevis "+(owner?"n° "+(cur||nextNum())+" ":"")+"du "+new Date().toLocaleDateString("fr-FR")+"\n";
+    if($("cName").value.trim())t+="Client : "+$("cName").value.trim()+"\n";
+    if($("cTel").value.trim())t+="Tél. : "+$("cTel").value.trim()+"\n";
+    if($("cAddr").value.trim())t+="Adresse : "+$("cAddr").value.trim()+"\n";
+    last.ds.forEach(function(d){t+="\nPorte "+d.n+" : "+f(d.h)+" × "+f(d.w)+" mm, verre "+GL[d.g].toLowerCase()+", qté "+d.q+", "+d.hc+" charnières = "+f(d.sell*d.q)+" dinars"});
+    if(last.rem>0)t+="\nRemise : "+f(last.rem)+" %";
+    if(last.tvR>0)t+="\nTVA : "+f(last.tvR)+" %";
+    t+="\n*Total : "+f(last.fin)+" dinars*";
+    var dg=String(owner?$("cTel").value:(P.wa||"")).replace(/\D/g,"");if(owner&&dg.length===8)dg="216"+dg;
+    window.open("https://wa.me/"+dg+"?text="+encodeURIComponent(t),"_blank");
+  });
+  renderSaved();
   addRow(2360,450,1,1);addRow(2680,390,2,2);addRow(1180,430,1,3);renum();
   $("dDate").textContent=new Date().toLocaleDateString("fr-FR");
   ids.forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
