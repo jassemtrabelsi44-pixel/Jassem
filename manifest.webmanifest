@@ -1,12 +1,12 @@
 {
- "name": "Jassem menuisier aluminium",
- "short_name": "Jassem",
- "description": "Calculateur de portes en aluminium et devis",
+ "name": "DMQ – Dar Meuble Quincaillerie",
+ "short_name": "DMQ",
+ "description": "Devis de portes en aluminium, meubles et quincaillerie",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#1B2630",
- "theme_color": "#1B2630",
+ "background_color": "#F3F0E9",
+ "theme_color": "#F3F0E9",
  "lang": "fr",
  "icons": [
   {
